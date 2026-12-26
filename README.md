@@ -29,8 +29,8 @@ The docs generator also builds a standalone manual under `docs/dist/`. The websi
 
 ## How Windows downloads update
 
-1. Build the Windows editor through [Build and release](https://github.com/senacand/rekala-studio/actions/workflows/windows.yml). Follow the [release instructions](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) to test the installer and publish a stable release with a tag such as `v0.10.0`.
-2. The published site checks GitHub's latest stable release on the homepage and installation page. A complete newer release updates the version, installer, release notes, checksums and matching FFmpeg source together. Builds, drafts and prereleases leave the current links in place. Visitors do not need a GitHub account.
+1. Build the Windows editor through [Build and release](https://github.com/senacand/rekala-studio/actions/workflows/windows.yml). Follow the [release instructions](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) to test the installer and publish a stable release. Use the tag format `vMAJOR.MINOR.PATCH`.
+2. The published site checks GitHub's latest stable release on the homepage and installation page. A new stable release updates the homepage version and the links to the installer, release notes, checksums and matching FFmpeg source. The manual keeps the same address and shows no version number. Builds, drafts and prereleases leave the current links in place. Visitors do not need a GitHub account.
 3. Run [Check and publish the website](https://github.com/senacand/rekala-web/actions/workflows/pages.yml) on `master` to refresh the static HTML immediately. Every deployment checks the SHA-256 manifest against GitHub's asset digests. If those checks fail, the previous site stays online.
 
 The page requests only public release metadata from GitHub, without credentials. The links embedded at deployment still work if JavaScript is off or GitHub rate-limits the request. No personal token or access to the editor repository's private settings is required.
