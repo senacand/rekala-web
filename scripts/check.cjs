@@ -44,6 +44,8 @@ for (const f of files) {
     for (const m of doc.matchAll(/\s(?:href|src|data-src|poster|data-movie)="([^"]+)"/gi)) link(f, m[1])
     for (const m of doc.matchAll(/<img\s[^>]*>/gi))
       if (!m[0].includes('alt=')) issues.push('Missing alt on ' + f + ': ' + m[0].slice(0, 75))
+    if (/\bmv[ ._-]?studio\b|\.mv(?:look|font|mat|scene|package)\b/i.test(doc))
+      issues.push('Use the current product and file names in ' + f)
     if (f.startsWith('docs/')) {
       if (!doc.includes('data-site-header')) issues.push('Docs page missing product navigation: ' + f)
       const visible = doc.replace(/<[^>]+>/g, ' ')

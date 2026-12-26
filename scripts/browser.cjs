@@ -83,13 +83,25 @@ async function walkthrough(browser, url, mobile) {
   await p.click('[data-format="tall"]')
   await p.waitForFunction(() => {
     const v = document.querySelector('#showreel video')
-    return v.videoWidth === 1080 && v.videoHeight === 1920 && v.paused && v.readyState >= 2 && Math.abs(v.currentTime - 6) < 0.035
+    return (
+      v.videoWidth === 1080 &&
+      v.videoHeight === 1920 &&
+      v.paused &&
+      v.readyState >= 2 &&
+      Math.abs(v.currentTime - 6) < 0.035
+    )
   })
   await save(p, prefix + 'portrait')
   await p.click('[data-format="wide"]')
   await p.waitForFunction(() => {
     const v = document.querySelector('#showreel video')
-    return v.videoWidth === 1920 && v.videoHeight === 1080 && v.paused && v.readyState >= 2 && Math.abs(v.currentTime - 6) < 0.035
+    return (
+      v.videoWidth === 1920 &&
+      v.videoHeight === 1080 &&
+      v.paused &&
+      v.readyState >= 2 &&
+      Math.abs(v.currentTime - 6) < 0.035
+    )
   })
   await p.locator('[data-time="6"]').focus()
   await p.keyboard.press('ArrowRight')
@@ -450,8 +462,18 @@ async function assistantSetup(browser, url, width) {
     const y = document.querySelector('#install-the-rekala-studio-skill').getBoundingClientRect().top
     return y >= 48 && y < innerHeight
   })
+  await p.keyboard.press('Control+k')
+  for (const query of ['Rekala Look', 'Rekala Looks', '.rekalalook']) {
+    await p.fill('#q', query)
+    assert.equal(await p.locator('#match-0').getAttribute('href'), 'rekala-look.html')
+    const highlights = await p.locator('#results mark').allTextContents()
+    assert.ok(
+      highlights.some((text) => /^rekala looks?$/i.test(text)),
+      'Full name in results for ' + query,
+    )
+  }
   await p.close()
-  console.log('MCP steps, skill ZIP and old installation link OK at ' + width + 'px.')
+  console.log('MCP setup, skill ZIP, section links and search results OK at ' + width + 'px.')
 }
 async function responsive(browser, url) {
   const p = await setup(browser, url, 1280, 800, { reducedMotion: 'reduce' })

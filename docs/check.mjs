@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 const load = file => fs.readFileSync(path.join('dist',file),'utf8')
 const anchors = new Map(), refs = new Set(), problems = []
 // Check public copy, including search snippets, without changing file paths or old anchors.
-const shortName=/(?<!\bRekala[ -])(?<!\bMV[ -])(?<!\bVisual )(?<!\bAndroid )\bStudio\b|\bRekala Rekala Studio\b/
+const shortName=/(?<!\bRekala[ -])(?<!\bVisual )(?<!\bAndroid )\bStudio\b|\bRekala Rekala Studio\b/
 const chapters = pages.map(p=>p.id+'.html')
 const check = (ok,msg) => {if(!ok) problems.push(msg)}
 assert.equal(new Set(chapters).size,chapters.length,'Duplicate chapter in book.mjs')
@@ -72,7 +72,11 @@ for(const file of ['Pips.py','Cue.rekalascene']){
 for(const key of Object.keys(aliases)){
   check(search.some(r=>r.href.replace('.html','')===key),'Stale search alias for '+key)
 }
-const {search:find}=createDocsSearch(search)
+const {search:find,excerpt}=createDocsSearch(search)
+for(const query of ['Rekala Look','Rekala Looks','.rekalalook']){
+  assert.equal(excerpt({body:'Use a Rekala Look to change a surface.'},query)[1],'Rekala Look')
+  assert.equal(excerpt({body:'Download Newsprint.rekalalook to try it.'},query)[1],'rekalalook')
+}
 const queries=[
   ['How do I add a title?', 'canvas.html#add-a-title'],
   ['How do I add a keyframe?', 'keyframes.html#slide-a-title-into-place'],
@@ -82,6 +86,8 @@ const queries=[
   ['Turn down music', 'sound.html#lower-the-music-under-a-voice'],
   ['turn off sound in the editor', 'sound.html#set-playback-and-export-levels'],
   ['Rekala Look', 'rekala-look.html'],
+  ['.rekalalook', 'rekala-look.html'],
+  ['Rekala Looks', 'rekala-look.html'],
   ['What’s a Rekala Look?', 'rekala-look.html'],
   ['How can I make my own Rekala Look?', 'build-look.html'],
   ['shader reference', 'shader.html'],

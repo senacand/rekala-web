@@ -16,8 +16,10 @@ globalThis.createDocsSearch = function createDocsSearch(entries) {
     for(const w of words) sameWord.set(w,words[0])
   }
   const clean=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+  // Index the display name and the file extension as one search term.
+  const lookName=/\brekala[ -]?looks?\b/g
   function tokens(s){
-    const normalized=clean(s).replace(/\b([23])[- ]d\b/g,'$1d').replace(/\bmv[ -]?looks?\b/g,'rekalalook').replace(/\bframerate\b/g,'frame rate').replace(/[’']/g,'')
+    const normalized=clean(s).replace(/\b([23])[- ]d\b/g,'$1d').replace(lookName,'rekalalook').replace(/\bframerate\b/g,'frame rate').replace(/[’']/g,'')
     return (normalized.match(/[\p{L}\d_]+/gu)||[]).map(word=>sameWord.get(word)||word)
   }
   function prepare(s){
@@ -84,7 +86,7 @@ globalThis.createDocsSearch = function createDocsSearch(entries) {
     const value=clean(item.body)
     // Highlight the whole name, even if the result also mentions an .rekalascene.
     if(tokens(query).includes('rekalalook')){
-      const look=value.match(/\bmv[ -]?looks?\b/)
+      const look=value.match(lookName)
       if(!look)return [item.body.slice(0,160),'','']
       words.unshift(look[0])
     }
