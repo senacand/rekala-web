@@ -41,7 +41,7 @@ function copy(source, target) {
 
 async function build() {
   const pin = files(config.version, config.ffmpeg)
-  const release = process.argv.includes('--live') ? await resolveStable(pin) : pin
+  const release = process.argv.includes('--live') ? await resolveStable(config) : pin
   console.log('Using ' + release.links.notes)
   prepare(path.join(docs, 'dist'))
   run(docs, 'check.mjs')

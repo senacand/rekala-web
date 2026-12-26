@@ -29,6 +29,14 @@ async function resolveStable(floor, request = fetch) {
     throw Error('The pinned FFmpeg source changed under the same version')
   }
 
+  if (
+    release.version === floor.version &&
+    floor.manifestSha256 &&
+    release.hashes[release.names.checksums] !== floor.manifestSha256
+  ) {
+    throw Error('The pinned release manifest changed under the same version')
+  }
+
   // Validate the anonymous link visitors will use. Never send a token to an asset host.
   const manifest = await request(release.links.checksums, { signal: AbortSignal.timeout(20000) })
   if (!manifest.ok || Number(manifest.headers.get('content-length')) > 4096) {

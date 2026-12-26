@@ -7,6 +7,11 @@ on:
     branches: [master]
   workflow_dispatch:
 
+# Keep the build and deployment in order when a release and a website change arrive together.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -57,9 +62,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:

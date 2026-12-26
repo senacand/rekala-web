@@ -4,6 +4,8 @@ const { createHash } = require('node:crypto')
 const { files, compare, parse, refresh, api } = require('../src/release.js')
 const { verifyManifest, resolveStable } = require('../scripts/published.cjs')
 
+const { planUpdate } = require('../scripts/release-sync.cjs')
+
 function fixture(version = '0.11.0', ffmpeg = '8.2.1') {
   const { names, links } = files(version, ffmpeg)
   const checksums = Buffer.from(
@@ -160,4 +162,57 @@ test('a blocked API, partial upload, invalid JSON or older version leaves all wo
     assert.equal(await refresh(dom, request), false)
     assert.deepEqual(dom.targets, original)
   }
+})
+
+test('release automation pins a verified manifest once, then ignores duplicate and older events', async () => {
+  const { release, checksums } = fixture()
+  const request = async (url) => (url === api ? Response.json(release) : new Response(checksums))
+  const pin = { version: '0.10.0', ffmpeg: '8.1.4' }
+  const next = await planUpdate(pin, 'v0.11.0', request)
+  assert.deepEqual(next, {
+    version: '0.11.0',
+    ffmpeg: '8.2.1',
+    manifestSha256: createHash('sha256').update(checksums).digest('hex'),
+  })
+  assert.deepEqual(await planUpdate(pin, 'latest', request), next)
+  assert.deepEqual(await planUpdate(pin, 'v0.10.1', request), next)
+  assert.equal(await planUpdate(next, 'v0.11.0', request), null)
+  assert.equal(await planUpdate(next, 'v0.10.1', assert.fail), null)
+  for (const tag of ['stable', 'v0.11.0-beta.1', 'v0.11.0\nfoo', 'v1.0.0/unsafe', '']) {
+    await assert.rejects(planUpdate(pin, tag, assert.fail), /stable release tag|Invalid version/)
+  }
+})
+
+test('release automation waits for new public metadata and CDN files', async () => {
+  const first = fixture('0.10.0', '8.1.4')
+  const second = fixture()
+  const waits = []
+  let n = 0
+  const request = async (url) => {
+    if (url === api) {
+      n++
+      return Response.json(n === 1 ? first.release : second.release)
+    }
+    if (n === 2) return new Response('', { status: 404 })
+    return new Response(n === 1 ? first.checksums : second.checksums)
+  }
+  const update = await planUpdate({ version: '0.10.0', ffmpeg: '8.1.4' }, 'v0.11.0', request, (ms) =>
+    waits.push(ms),
+  )
+  assert.equal(update.version, '0.11.0')
+  assert.deepEqual(waits, [5000, 15000])
+})
+
+test('an unavailable, incomplete or replaced release cannot change the website', async () => {
+  const { release, checksums } = fixture()
+  const pin = { version: '0.11.0', ffmpeg: '8.2.1' }
+  const request = async (url) => (url === api ? Response.json(release) : new Response(checksums))
+  const noWait = async () => {}
+  await assert.rejects(planUpdate(pin, 'v0.11.1', request, noWait), /not yet visible/)
+  const altered = { ...pin, manifestSha256: '0'.repeat(64) }
+  await assert.rejects(planUpdate(altered, 'latest', request, noWait), /manifest changed/)
+  release.assets.pop()
+  await assert.rejects(planUpdate(pin, 'latest', request, noWait), /invalid release asset/)
+  release.prerelease = true
+  await assert.rejects(planUpdate(pin, 'latest', request, noWait), /published stable release/)
 })

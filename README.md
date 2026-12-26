@@ -29,13 +29,13 @@ The docs generator also builds a standalone manual under `docs/dist/`. The websi
 
 ## How Windows downloads update
 
-1. Build the Windows editor through [Build and release](https://github.com/senacand/rekala-studio/actions/workflows/windows.yml). Follow the [release instructions](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) to test the installer and publish a stable release. Use the tag format `vMAJOR.MINOR.PATCH`.
-2. The published site checks GitHub's latest stable release on the homepage and installation page. A new stable release updates the homepage version and the links to the installer, release notes, checksums and matching FFmpeg source. The manual keeps the same address and shows no version number. Builds, drafts and prereleases leave the current links in place. Visitors do not need a GitHub account.
-3. Run [Check and publish the website](https://github.com/senacand/rekala-web/actions/workflows/pages.yml) on `master` to refresh the static HTML immediately. Every deployment checks the SHA-256 manifest against GitHub's asset digests. If those checks fail, the previous site stays online.
+Publish a stable [editor release](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) with the tag format `vMAJOR.MINOR.PATCH`. Make it the latest release on GitHub. The [editor workflow](https://github.com/senacand/rekala-studio/actions/workflows/website.yml) verifies the installer, portable ZIP, FFmpeg source and checksum manifest. It updates the versions and manifest digest in [site.json](site.json) on `master`. That push starts [Check and publish the website](https://github.com/senacand/rekala-web/actions/workflows/pages.yml). Drafts, prereleases and duplicate notifications leave the site alone.
 
-The page requests only public release metadata from GitHub, without credentials. The links embedded at deployment still work if JavaScript is off or GitHub rate-limits the request. No personal token or access to the editor repository's private settings is required.
+Pages checks the downloads again and tests the links before publishing. The homepage and installation page also check GitHub for newer stable downloads in the browser. The links in the published HTML work even when JavaScript is off or the GitHub API is unavailable. Visitors need no account.
 
-The local build and pull request tests use the versions in [site.json](site.json) without network access after dependency installation. Update those versions when retiring an old download. Run `npm run build:release` to verify the current public release before deploying. Keep installer binaries and generated archives out of Git.
+If the editor workflow fails, check that all four files are public and the tag is marked **Latest**. Run **Refresh website downloads** on the editor’s `master` branch with the tag field empty. If the download settings already changed but deployment failed, rerun **Check and publish the website** here. The previous site stays online during a failed build.
+
+For local builds and pull requests, `npm test` uses the checked-in download settings. Run `npm run build:release` to check the public release. Keep installer binaries and generated archives out of Git.
 
 The manual and SDK download links stay the same across releases. When an editor feature changes, check the examples, skill and SDK against the published editor. Update the signing notice if the Windows signing status changes.
 
