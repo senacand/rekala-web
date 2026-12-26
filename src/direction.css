@@ -1,0 +1,218 @@
+/* Follow the three beats of the recorded example without covering its result. */
+.direction-demos {
+  min-width: 0;
+  width: 100%;
+}
+.direction-top,
+.get-directions,
+.directions-choose,
+.direction-strip,
+.directions-parts {
+  display: flex;
+  align-items: center;
+}
+.direction-top {
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.get-directions {
+  min-width: 32px;
+  min-height: 38px;
+  justify-content: center;
+  gap: 8px;
+  color: #c4c4cd;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.get-directions:hover {
+  color: var(--teal);
+}
+@media (max-width: 900px) and (min-width: 751px), (max-width: 510px) {
+  .get-directions span {
+    display: none;
+  }
+}
+.directions-choose {
+  gap: clamp(20px, 2.3vw, 36px);
+}
+.directions-choose button {
+  position: relative;
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+  color: #bdbec4;
+  min-height: 42px;
+  font-weight: 700;
+  font-size: clamp(15px, 1.23vw, 18px);
+  letter-spacing: -0.026em;
+  border-bottom: 2px solid transparent;
+}
+.directions-choose button[aria-pressed='true'] {
+  color: var(--teal);
+  border-bottom-color: currentColor;
+}
+.direction-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  isolation: isolate;
+  background: #202127;
+  aspect-ratio: 16/9;
+  container-type: inline-size;
+}
+.direction-screen > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.direction-still {
+  object-fit: cover;
+}
+.direction-overlay {
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  background: linear-gradient(130deg, rgba(9, 12, 19, 0.78), rgba(13, 15, 18, 0.69));
+}
+.direction-quote {
+  max-width: 88%;
+  color: var(--cream);
+  text-align: center;
+  font-size: clamp(17px, 5.45cqw, 39px);
+  line-height: 1.21;
+  font-weight: 800;
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+  text-shadow: 0 2px 9px #0004;
+}
+.direction-quote span {
+  opacity: 0;
+  display: inline-block;
+}
+.direction-quote .highlight {
+  color: var(--teal);
+  font-style: italic;
+}
+.direction-swipe {
+  pointer-events: none;
+  transform: translateX(-120%);
+  background: linear-gradient(
+    90deg,
+    transparent 0% 1.7%,
+    var(--teal) 1.7% 3%,
+    transparent 3% 4%,
+    var(--cream) 4% 11%,
+    var(--orange) 11% 94%,
+    transparent 94% 95%,
+    var(--orange) 95% 99%,
+    transparent 99%
+  );
+  width: 141%;
+  left: -20.5%;
+}
+.direction-strip {
+  gap: 6px;
+  padding-top: 12px;
+}
+.direction-strip > button {
+  width: 39px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #e7e7ea;
+  border-radius: 9px;
+}
+.direction-play {
+  background: #292b30;
+}
+.direction-strip .direction-play i:last-child,
+.direction-strip .direction-sound i:last-child,
+.is-playing .direction-play i:first-child,
+.has-sound .direction-sound i:first-child {
+  display: none;
+}
+.is-playing .direction-play i:last-child,
+.has-sound .direction-sound i:last-child {
+  display: inline-grid;
+}
+.directions-parts {
+  gap: 6px;
+  margin: 0 8px;
+  flex: 1;
+}
+.directions-parts button {
+  flex: 1;
+  text-align: left;
+  color: #bdbec4;
+  font-weight: 650;
+  font-size: 14px;
+  letter-spacing: -0.024em;
+  height: 44px;
+}
+.directions-parts button::before {
+  content: '';
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--teal) var(--fill, 0%), #47494d var(--fill, 0%));
+  margin-bottom: 7px;
+}
+.directions-parts [aria-pressed='true'] {
+  color: var(--teal);
+}
+.directions-choose button:hover,
+.directions-parts button:hover {
+  color: white;
+}
+.direction-strip > button:hover {
+  color: var(--teal);
+  background: #313336;
+}
+@media (max-width: 1060px) {
+  .direction-strip {
+    gap: 2px;
+  }
+  .directions-parts {
+    margin: 0 5px 0 9px;
+  }
+}
+@media (max-width: 520px) {
+  .direction-top {
+    margin-bottom: 10px;
+  }
+  .direction-strip {
+    padding-top: 7px;
+  }
+  .direction-strip > button {
+    width: 34px;
+    height: 38px;
+  }
+  .directions-parts button {
+    font-size: 12px;
+  }
+  .directions-parts {
+    margin-left: 8px;
+    gap: 4px;
+  }
+  .direction-screen {
+    border-radius: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .direction-strip .direction-replay {
+    display: none;
+  }
+  .directions-choose {
+    gap: 16px;
+  }
+  .directions-choose button {
+    font-size: 14px;
+  }
+  .direction-quote {
+    font-size: 15px;
+  }
+}

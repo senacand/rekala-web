@@ -1,0 +1,13 @@
+node_modules/
+dist/
+work/
+previews/
+*.log
+*.tmp
+*.part
+.env
+.env.*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

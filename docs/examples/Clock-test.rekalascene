@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "assets": {"Clock": "Midnight.rekalalook"},
+  "scenes": [{
+    "id": "demo",
+    "name": "Clock test",
+    "duration": 121,
+    "layers": [
+      {
+        "kind": "camera",
+        "name": "Front",
+        "effects": [{
+          "asset": "Clock",
+          "keys": {"param_sweep": [[0, 0], [120, 360]]},
+          "curves": {"param_sweep": "linear"}
+        }]
+      },
+      {"kind": "cube", "name": "Block"},
+      {"kind": "directional", "name": "Key"}
+    ]
+  }]
+}

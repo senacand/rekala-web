@@ -1,0 +1,155 @@
+// Static handoff audit. No network access or build system required.
+const fs = require('node:fs')
+const path = require('node:path')
+const { files: releaseFiles, compare } = require('../src/release.js')
+const config = require('../site.json')
+const assert = require('node:assert/strict')
+const root = path.resolve(__dirname, '../dist')
+const files = new Set(
+  fs
+    .readdirSync(root, { recursive: true, withFileTypes: true })
+    .filter((item) => item.isFile())
+    .map((item) => path.relative(root, path.join(item.parentPath, item.name)).replaceAll('\\', '/')),
+)
+const body = (f) => fs.readFileSync(path.join(root, f), 'utf8')
+const issues = []
+let count = 0
+const pages = [...files].filter((f) => f.endsWith('.html'))
+const fragments = new Map()
+for (const f of pages) {
+  const ids = [...body(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
+  fragments.set(f, new Set(ids))
+  if (ids.length !== fragments.get(f).size) issues.push('Duplicate id in ' + f)
+}
+function link(f, ref) {
+  if (ref.includes('{{')) return issues.push('Unresolved template value ' + ref)
+  if (!ref || /^(mailto:|https?:|data:|tel:)/.test(ref)) return
+  count++
+  if (/^(javascript:|file:|[A-Za-z]:)/.test(ref) || ref.startsWith('/'))
+    return issues.push(f + ' contains a non-portable path: ' + ref)
+  const dest = new URL(ref, 'https://test.invalid/' + f)
+  const target = decodeURIComponent(dest.pathname.slice(1))
+  if (!files.has(target)) return issues.push(f + ' missing ' + target)
+  if (
+    dest.hash &&
+    target.endsWith('.html') &&
+    !fragments.get(target).has(decodeURIComponent(dest.hash.slice(1)))
+  ) {
+    issues.push(f + ' missing anchor ' + ref)
+  }
+}
+for (const f of files) {
+  if (f.endsWith('.html')) {
+    const doc = body(f)
+    for (const m of doc.matchAll(/\s(?:href|src|data-src|poster|data-movie)="([^"]+)"/gi)) link(f, m[1])
+    for (const m of doc.matchAll(/<img\s[^>]*>/gi))
+      if (!m[0].includes('alt=')) issues.push('Missing alt on ' + f + ': ' + m[0].slice(0, 75))
+    if (f.startsWith('docs/') && !doc.includes('data-site-header'))
+      issues.push('Docs page missing product navigation: ' + f)
+  }
+  if (f.endsWith('.css')) {
+    for (const m of body(f).matchAll(/url\(['"]?([^"')]+)['"]?\)/g)) link(f, m[1])
+  }
+  if (
+    /\.(txt|html|js|css|svg|rekalalook|rekalascene)$/i.test(f) &&
+    /\b[a-z]:[/\\](?:Users|Projects|Documents and Settings|Insecure Program Files)[/\\]/i.test(body(f))
+  )
+    issues.push('Check local identifiers in ' + f)
+}
+const html = body('index.html')
+assert.ok(html.includes('href="https://github.com/senacand/rekala-studio"'))
+for (const tag of html.matchAll(/<meta (?:name="twitter:image"|property="og:image") content="(.+?)"/gi))
+  assert.equal(tag[1], config.site + 'media/social.jpg')
+link('index.html', 'media/social.jpg')
+assert.ok(html.includes('rel="canonical" href="' + config.site + '"'))
+const icons = body('icons.js')
+for (const [, name] of html.matchAll(/data-icon="(.+?)"/g)) assert.ok(icons.includes('"' + name + '":'), name)
+const navText = html.slice(html.indexOf('<main'), html.indexOf('<section class="agents'))
+assert.doesNotMatch(navText, /\bAI\b|\bMCP\b|agentic|[Yy]ou.re the director/)
+assert.ok(html.includes('href="samples/Mixtape.zip"'))
+assert.ok(body('docs/downloads.html').includes('href="../samples/Mixtape-Plan.zip"'))
+assert.ok(html.includes('Built for <em>AI workflows.</em>'))
+assert.doesNotMatch(navText, /Video editor for Windows|class="eq"/i)
+const agentText = html
+  .slice(html.indexOf('<section class="agents'), html.indexOf('<section class="finish'))
+  .replace(/<[^>]+>/g, ' ')
+assert.doesNotMatch(agentText, /mixtape|cassette|demo|\bsix shots\b/i)
+assert.match(agentText, /from the ground up/)
+assert.match(navText, /Edit your footage/)
+assert.match(navText, /build a scene from scratch/)
+assert.doesNotMatch(html.slice(html.indexOf('<section class="finish')), /\b\d+(?:\.\d+)?\s*(?:Mi?B|Gi?B)\b/i)
+for (const key of ['edit', 'orbit']) {
+  for (const ext of ['.mp4', '.webp', '-after.webp']) link('index.html', 'media/direct-' + key + ext)
+  assert.ok(html.includes('data-reel="' + key + '"'))
+}
+const tour = [...html.matchAll(/<button class="view" data-view="([^"]+)"/g)].map((m) => m[1])
+assert.deepEqual(tour, ['edit', 'angle', 'far', 'vertical'])
+assert.doesNotMatch(html, /<video id="editor-clip"[^>]*\bloop\b/)
+for (const id of tour) {
+  link('index.html', 'media/editor-' + id + '.mp4')
+  link('index.html', 'media/' + id + '.webp')
+}
+const catalog = [
+  ['catalogue', 'fx', 'effects'],
+  ['joins', 'join', 'transitions'],
+  ['motion', 'move', 'motion'],
+]
+let total = 0
+for (const [page, prefix, key] of catalog) {
+  const n = [...fragments.get('docs/' + page + '.html')].filter((id) => id.startsWith(prefix + '-')).length
+  total += n
+  assert.ok(n > 0 && html.includes('data-kind="' + key + '"'), key)
+}
+const current = /data-release-version[^>]*>v([0-9.]+)</.exec(html)?.[1]
+const ffmpeg = /\/FFmpeg-([0-9.]+)-Windows-x64-Source\.zip/.exec(html)?.[1]
+const release = releaseFiles(current, ffmpeg)
+assert.ok(compare(current, config.version) >= 0)
+for (const [name, expected] of [
+  ['index.html', { installer: 2, notes: 2, checksums: 1, source: 1 }],
+  ['docs/installation.html', { installer: 1, checksums: 1, notes: 1 }],
+]) {
+  const page = body(name)
+  assert.ok(!page.includes('{{') && !page.includes('Unsigned preview'))
+  assert.ok(page.includes('src="' + (name.startsWith('docs/') ? '../' : '') + 'release.js"'))
+  for (const [key, times] of Object.entries(expected)) {
+    assert.equal(
+      page.split('href="' + release.links[key] + '" data-release="' + key + '"').length - 1,
+      times,
+      name + ': ' + key,
+    )
+  }
+  for (const match of page.matchAll(/data-release-version[^>]*>([^<]+)</g))
+    assert.equal(match[1], 'v' + current)
+}
+assert.ok(![...files].some((f) => f.startsWith('downloads/') || /\.(exe|dll|msi)$/i.test(f)))
+assert.ok(files.has('.nojekyll'))
+assert.ok(total >= 200, 'Check the catalog still supports the “hundreds” claim')
+assert.match(html, /hundreds of built-in effects, text styles, transitions and motion presets/)
+assert.doesNotMatch(html, /\d+ built-in|id="try"|trial-player|light-count|tour-caption|same timeline/)
+for (const button of html.matchAll(/<button data-kind="[^"]+"[^>]*>(.*?)<\/button>/g))
+  assert.doesNotMatch(button[1], /\d/)
+assert.match(html, /data-kind="text"/)
+assert.match(html, /id="type-title"/)
+assert.doesNotMatch(body('app.js'), /Postcard\.zip|editor-timeline/)
+link('index.html', 'docs/canvas.html#try-a-style')
+for (const sample of ['Weekend', 'Road-Trip']) link('index.html', 'samples/' + sample + '.zip')
+const credits = body('licenses/Media-credits.txt')
+assert.match(credits, /Overcast.*Kevin MacLeod/)
+assert.ok(credits.includes('https://creativecommons.org/licenses/by/4.0/'))
+assert.ok(body('docs/assistant.html').includes('id="install-the-rekala-studio-skill"'))
+assert.ok(body('docs/assistant.html').includes('id="give-the-assistant-the-studio-skill"'))
+assert.equal((html.match(/0\.9\.8/g) || []).length, 0)
+assert.doesNotMatch(html, /Portable ZIP|Portable\.zip|Turn music into motion|For Mixtape/i)
+if (issues.length) {
+  console.error(issues.slice(0, 20).join('\n'))
+  throw Error(issues.length + ' issues')
+}
+console.log(
+  files.size +
+    ' files. ' +
+    pages.length +
+    ' HTML pages. ' +
+    count +
+    ' local references. All present with matching case.',
+)
+console.log('IDs, catalog counts, main controls, release links and local path checks passed.')

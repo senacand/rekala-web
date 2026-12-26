@@ -1,0 +1,438 @@
+[
+  {
+    "name": "get_context",
+    "readOnly": true
+  },
+  {
+    "name": "list_packs",
+    "readOnly": true
+  },
+  {
+    "name": "apply_pack_item",
+    "readOnly": false
+  },
+  {
+    "name": "list_effects",
+    "readOnly": true
+  },
+  {
+    "name": "track_video",
+    "readOnly": true
+  },
+  {
+    "name": "analyze_audio",
+    "readOnly": true
+  },
+  {
+    "name": "list_audio",
+    "readOnly": true
+  },
+  {
+    "name": "inspect_materials",
+    "readOnly": true
+  },
+  {
+    "name": "edit_material",
+    "readOnly": false
+  },
+  {
+    "name": "list_assets",
+    "readOnly": true
+  },
+  {
+    "name": "list_properties",
+    "readOnly": true
+  },
+  {
+    "name": "list_transitions",
+    "readOnly": true
+  },
+  {
+    "name": "list_scene_sources",
+    "readOnly": true
+  },
+  {
+    "name": "edit_scene_source",
+    "readOnly": false
+  },
+  {
+    "name": "edit_scene_layer",
+    "readOnly": false
+  },
+  {
+    "name": "edit_scene",
+    "readOnly": false
+  },
+  {
+    "name": "set_framing",
+    "readOnly": false
+  },
+  {
+    "name": "set_project_format",
+    "readOnly": false
+  },
+  {
+    "name": "create_object",
+    "readOnly": false
+  },
+  {
+    "name": "edit_object",
+    "readOnly": false
+  },
+  {
+    "name": "edit_folder",
+    "readOnly": false
+  },
+  {
+    "name": "import_asset",
+    "readOnly": false
+  },
+  {
+    "name": "read_project",
+    "readOnly": true
+  },
+  {
+    "name": "compose_project",
+    "readOnly": false
+  },
+  {
+    "name": "read_scene",
+    "readOnly": true
+  },
+  {
+    "name": "export_document",
+    "readOnly": false
+  },
+  {
+    "name": "propose_scene",
+    "readOnly": false
+  },
+  {
+    "name": "apply_scene",
+    "readOnly": false
+  },
+  {
+    "name": "edit_puppet",
+    "readOnly": false
+  },
+  {
+    "name": "export_package",
+    "readOnly": false
+  },
+  {
+    "name": "import_package",
+    "readOnly": false
+  },
+  {
+    "name": "package_status",
+    "readOnly": true
+  },
+  {
+    "name": "cancel_package",
+    "readOnly": false
+  },
+  {
+    "name": "import_composition",
+    "readOnly": false
+  },
+  {
+    "name": "list_captions",
+    "readOnly": true
+  },
+  {
+    "name": "edit_captions",
+    "readOnly": false
+  },
+  {
+    "name": "export_captions",
+    "readOnly": false
+  },
+  {
+    "name": "import_captions",
+    "readOnly": false
+  },
+  {
+    "name": "cancel_import",
+    "readOnly": false
+  },
+  {
+    "name": "create_script",
+    "readOnly": false
+  },
+  {
+    "name": "edit_asset",
+    "readOnly": false
+  },
+  {
+    "name": "set_soundtrack",
+    "readOnly": false
+  },
+  {
+    "name": "set_material",
+    "readOnly": false
+  },
+  {
+    "name": "list_text_styles",
+    "readOnly": true
+  },
+  {
+    "name": "edit_text_style",
+    "readOnly": false
+  },
+  {
+    "name": "list_fonts",
+    "readOnly": true
+  },
+  {
+    "name": "set_font",
+    "readOnly": false
+  },
+  {
+    "name": "set_transition",
+    "readOnly": false
+  },
+  {
+    "name": "set_layer_transition",
+    "readOnly": false
+  },
+  {
+    "name": "set_visibility",
+    "readOnly": false
+  },
+  {
+    "name": "copy_objects",
+    "readOnly": false
+  },
+  {
+    "name": "delete_objects",
+    "readOnly": false
+  },
+  {
+    "name": "edit_layer_range",
+    "readOnly": false
+  },
+  {
+    "name": "arrange_layer",
+    "readOnly": false
+  },
+  {
+    "name": "apply_motion",
+    "readOnly": false
+  },
+  {
+    "name": "edit_clips",
+    "readOnly": false
+  },
+  {
+    "name": "edit_audio",
+    "readOnly": false
+  },
+  {
+    "name": "set_audio_transition",
+    "readOnly": false
+  },
+  {
+    "name": "edit_video",
+    "readOnly": false
+  },
+  {
+    "name": "select_objects",
+    "readOnly": false
+  },
+  {
+    "name": "place_layer",
+    "readOnly": false
+  },
+  {
+    "name": "transform_objects",
+    "readOnly": false
+  },
+  {
+    "name": "list_curves",
+    "readOnly": true
+  },
+  {
+    "name": "edit_keys",
+    "readOnly": false
+  },
+  {
+    "name": "edit_track",
+    "readOnly": false
+  },
+  {
+    "name": "history",
+    "readOnly": false
+  },
+  {
+    "name": "edit_pin",
+    "readOnly": false
+  },
+  {
+    "name": "navigate_timeline",
+    "readOnly": false
+  },
+  {
+    "name": "list_instances",
+    "readOnly": true
+  },
+  {
+    "name": "set_editor_view",
+    "readOnly": false
+  },
+  {
+    "name": "set_editor_theme",
+    "readOnly": false
+  },
+  {
+    "name": "set_preview_volume",
+    "readOnly": false
+  },
+  {
+    "name": "preview_cache",
+    "readOnly": false
+  },
+  {
+    "name": "set_preview",
+    "readOnly": false
+  },
+  {
+    "name": "list_channels",
+    "readOnly": true
+  },
+  {
+    "name": "list_beats",
+    "readOnly": true
+  },
+  {
+    "name": "edit_beats",
+    "readOnly": false
+  },
+  {
+    "name": "scene_overview",
+    "readOnly": true
+  },
+  {
+    "name": "list_scenes",
+    "readOnly": true
+  },
+  {
+    "name": "move_row",
+    "readOnly": false
+  },
+  {
+    "name": "open_scene",
+    "readOnly": false
+  },
+  {
+    "name": "find_controls",
+    "readOnly": true
+  },
+  {
+    "name": "list_controls",
+    "readOnly": true
+  },
+  {
+    "name": "read_control",
+    "readOnly": true
+  },
+  {
+    "name": "apply_grade",
+    "readOnly": false
+  },
+  {
+    "name": "add_effect",
+    "readOnly": false
+  },
+  {
+    "name": "remove_effect",
+    "readOnly": false
+  },
+  {
+    "name": "add_camera_feed",
+    "readOnly": false
+  },
+  {
+    "name": "remove_camera_feed",
+    "readOnly": false
+  },
+  {
+    "name": "add_artwork",
+    "readOnly": false
+  },
+  {
+    "name": "remove_artwork",
+    "readOnly": false
+  },
+  {
+    "name": "inspect_control",
+    "readOnly": false
+  },
+  {
+    "name": "frame_selection",
+    "readOnly": false
+  },
+  {
+    "name": "propose_text",
+    "readOnly": false
+  },
+  {
+    "name": "review_scene",
+    "readOnly": true
+  },
+  {
+    "name": "review_set",
+    "readOnly": true
+  },
+  {
+    "name": "review_audio",
+    "readOnly": true
+  },
+  {
+    "name": "capture_workspace",
+    "readOnly": false
+  },
+  {
+    "name": "propose_keys",
+    "readOnly": false
+  },
+  {
+    "name": "project_info",
+    "readOnly": true
+  },
+  {
+    "name": "import_timeline",
+    "readOnly": false
+  },
+  {
+    "name": "render_range",
+    "readOnly": false
+  },
+  {
+    "name": "preview_frame",
+    "readOnly": false
+  },
+  {
+    "name": "job_status",
+    "readOnly": true
+  },
+  {
+    "name": "save_project",
+    "readOnly": false
+  },
+  {
+    "name": "open_view",
+    "readOnly": false
+  },
+  {
+    "name": "list_layers",
+    "readOnly": true
+  },
+  {
+    "name": "set_layer",
+    "readOnly": false
+  },
+  {
+    "name": "apply_draft",
+    "readOnly": false
+  }
+]

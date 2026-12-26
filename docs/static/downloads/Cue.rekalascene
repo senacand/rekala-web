@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "scenes": [{
+    "id": "card",
+    "name": "Right on cue",
+    "duration": 120,
+    "layers": [
+      {
+        "kind": "text",
+        "name": "Cue",
+        "text": "Right on cue",
+        "keys": {
+          "x": [[0, -0.5], [24, 0]],
+          "visible": [[0, 1], [60, 0], [72, 1]]
+        },
+        "curves": {"x": "smooth", "visible": "hold"}
+      },
+      {
+        "kind": "solid",
+        "name": "Night",
+        "values": {"width": 4, "height": 2, "r": 0.04, "g": 0.1, "b": 0.16}
+      }
+    ]
+  }]
+}

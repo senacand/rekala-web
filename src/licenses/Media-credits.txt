@@ -1,0 +1,21 @@
+Rekala Studio | Demo credits
+
+Music in the AI workflow demos and the Road Trip example
+
+“Overcast” by Kevin MacLeod (incompetech.com)
+https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1200002
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+We cut two excerpts from the original recording, adjusted their levels,
+added fades and synchronized them with the demos. If you publish an edit
+with this music, credit Kevin MacLeod, link the source and license, and
+describe your changes.
+
+Video in the Yosemite examples
+
+Yosemite Stock Footage, National Park Service, 2021. Public domain.
+https://www.nps.gov/media/video/view.htm?id=A45A7B7C-295C-4718-B5FA-FE30882C291F
+
+The footage has been excerpted, resized and edited for these examples.

@@ -1,0 +1,17 @@
+// rekala: {"kind":"effect","description":"A rotated halftone screen with midnight ink and warm paper. Set Mix to zero to see the source.","parameters":[{"id":"mix","label":"Mix","default":0.8,"min":0,"max":1},{"id":"frequency","label":"Rows per frame","default":58,"min":6,"max":180,"help":"Scales with the height of the image. Use fewer rows for a larger print pattern."},{"id":"angle","label":"Print angle","default":28,"min":-90,"max":90,"unit":"°"}]}
+// Portable version of the original Rekala Studio Creator SDK halftone sample.
+fn shade(uv:vec2f)->vec4f {
+    let src=source(uv);
+    let rgb=straight(src);
+    let angle=radians(param_angle());
+    let s=sin(angle);
+    let c=cos(angle);
+    let xy=(uv-vec2f(0.5))*look.size.xy/look.size.y;
+    let cell=mat2x2f(c,s,-s,c)*xy*param_frequency();
+    let screen=0.5+0.25*dot(cos(cell*6.2831853),vec2f(1.));
+    let tone=saturate(dot(rgb,vec3f(0.2126,0.7152,0.0722)));
+    let feather=clamp(0.55*fwidth(screen),0.02,0.5);
+    let coverage=smoothstep(-feather,feather,tone-screen);
+    let print=mix(vec3f(0.066,0.107,0.19),vec3f(1.,0.954,0.83),coverage);
+    return rgba(mix(rgb,print,param_mix()),src.a);
+}

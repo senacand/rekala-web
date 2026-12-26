@@ -1,0 +1,6 @@
+{
+  "edit": { "frames": 642, "lead": 0, "hold": 33, "preview": 626 },
+  "angle": { "frames": 330, "lead": 0, "hold": 30, "preview": 303 },
+  "far": { "frames": 150, "lead": 24, "hold": 36, "preview": 27 },
+  "vertical": { "frames": 360, "lead": 18, "hold": 27, "preview": 36 }
+}

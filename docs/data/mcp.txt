@@ -1,0 +1,119 @@
+# Project and connection
+get_context|Check the active session, project, revision, playhead, selection and any pending draft.
+project_info|Read the open project’s file and render information.
+set_project_format|Set the project dimensions and default export rate.
+set_framing|Change the project canvas shape while keeping existing transforms.
+save_project|Write the open project to its current location, including any unsaved manual edits.
+history|Undo or redo the last edit. The history includes changes you made by hand.
+# Scenes and timing
+scene_overview|Read the organization, cues and animation in a Scene or Set. Get suggested frames and the tool to review them.
+list_scene_sources|Find the original scenes in the library, including ones you haven’t placed yet.
+list_scenes|Trace the current timeline and the scene clips nested inside it. Use the placement path to identify a particular copy.
+open_scene|Open a source on its own clock or follow a placement with sound from its parent.
+edit_scene_source|Create a Scene or Set, rename a source or change its duration. Scenes can have their own canvas size.
+edit_scene_layer|Create a Scene or Set from a selection, or place a linked copy on the timeline.
+edit_scene|Start the main scene in an empty project or edit scene timing.
+edit_clips|Place or reorder clips. Move, split or trim several layers together, including linked sound.
+edit_layer_range|Change the interval where a layer is active. Works for pictures, audio, cameras, lights and 3D objects.
+set_visibility|Key the layer’s on/off switch at the playhead. Earlier keys remain in place.
+edit_pin|Place, rename or remove a timeline pin.
+# Assets and imports
+inspect_materials|Read the original textures, shader inputs, material slots, overrides and uses of a material.
+edit_material|Edit a shared material or make an independent copy for a model slot.
+export_package|List the dependencies of selected Scenes, Sets or assets. Write a new .rekalapackage in Exports.
+import_package|Inspect a project-relative .rekalapackage or import all or part of it as one undoable change.
+package_status|Check progress with the latest ticket and get the export path or imported IDs when the transfer finishes.
+cancel_package|Stop the current package transfer before it completes.
+list_assets|Find library files and their uses. Check a script’s approval or a model’s joint and shape counts.
+import_asset|Add a file from the project folder to the library. Large files can finish importing in the background.
+cancel_import|Stop a pending media import with the ticket returned by the importer.
+edit_asset|Place a library asset or manage an existing entry. Choose where an image or video belongs.
+import_composition|Import a .rekalascene file as editable scenes and layers.
+import_captions|Turn an SRT, WebVTT or LRC file into timed text layers.
+list_captions|Find timed lines by their words or their place in a scene.
+edit_captions|Mark text as captions, change repeated words or move several lines by the same amount.
+list_text_styles|Find a built-in or saved style and inspect its settings.
+edit_text_style|Apply a style to one or more layers, or manage the styles saved with the project.
+import_timeline|Load a timeline from a project-relative JSON package.
+create_script|Create a Python template in the project’s Assets/Scripts folder.
+list_packs|Find built-in pack items and the editable example scene for each collection.
+apply_pack_item|Insert one item or its collection’s example at the current time.
+# Objects and placement
+create_object|Add a 3D object, light or camera to the current scene.
+edit_object|Aim a light, or rename, duplicate or delete an object. A duplicate copies its animation.
+copy_objects|Copy layers from another scene into the open one, including their effects and linked sound. Place timed clips at the playhead or keep their original times.
+delete_objects|Delete selected local layers together with dependent effects and timing-linked clips. Check the selection first.
+edit_folder|Organize assets, source scenes or timeline layers in folders.
+move_row|Move an object or folder before or after another row. This can change the picture order.
+select_objects|Select one or more layers. The Inspector shows the last one in the selection.
+transform_objects|Move, rotate or resize several objects in a single undo step.
+add_artwork|Add text, a shape or another supported 2D layer.
+remove_artwork|Remove an added 2D layer and its animation.
+place_layer|Move a flat layer onto a 3D plane or return it to the canvas.
+arrange_layer|Fit, fill, align or crop a canvas layer, camera output, feed or nested scene.
+list_fonts|List fonts saved with the project and the typefaces installed on this computer.
+set_font|Give a text layer a project font or an installed family. Leave both choices empty to restore Segoe UI.
+set_material|Assign a Rekala Look to a model, mesh or scene background.
+add_camera_feed|Place another copy of a camera’s picture with its own crop and position.
+remove_camera_feed|Delete a feed and its keyframes while keeping the source camera.
+# Properties and animation
+edit_puppet|Add, name or remove pins on a drawing. Key a position or return the selected pin to its original pose.
+list_curves|Find easing presets and speed curves.
+track_video|Follow a detail across a shot. Reports where tracking stopped so you can check the path before you apply it.
+list_beats|Read beat markers or estimate a tempo from a clip or the mix.
+edit_beats|Add or move beat markers, align an effect or turn a rhythm into editable keys.
+find_controls|Find a lyric, object, template or property across the timeline.
+list_controls|Inspect the scene and its controls at a given time without moving the playhead.
+read_control|Inspect one object’s properties, values, choices, units, locks, keyframes and effects.
+list_properties|Read a page of properties on one layer. Search by name or ID to narrow a long list of bones or expressions.
+list_instances|Find other uses of a control from the same template, joint or expression.
+list_channels|Inspect shared animation tracks. Use list_controls for individual scene objects.
+list_layers|Read project layer IDs and their visibility.
+set_layer|Set the visibility of a project layer returned by list_layers.
+edit_track|Change one property directly. Set a static value, edit its keys or keep its current value and remove the animation.
+edit_keys|Edit a selection of keys or change how a value moves from one key to the next.
+apply_motion|Animate a layer, time a lyric or make an effect or layer follow a point in video.
+# Picture and sound
+analyze_audio|Measure peaks or check when a voice should lower the music.
+apply_grade|Set a color preset on a Color grade effect and keep the Mix setting.
+list_effects|Browse built-in and imported picture effects and their controls.
+add_effect|Attach an effect to a 2D layer, camera, camera feed or Scene Output.
+remove_effect|Remove a specific effect and its keys from its owner.
+list_transitions|List transition styles, cuts between pictures and existing joins.
+set_layer_transition|Add or change a transition on a layer edge or between two pictures in a canvas.
+set_transition|Change a timeline boundary returned by list_transitions. Choose cut to clear the transition.
+edit_video|Trim, freeze, reverse or set a speed curve for one copy of a video.
+list_audio|Check what plays, which clips are soloed and where the mix peaks before the listening volume changes.
+edit_audio|Place sound, choose streams, set a speed curve, apply peak adjustments or ducking, and change audio links.
+set_audio_transition|Fade a sound in or out, or crossfade two sounds.
+set_soundtrack|Place or replace the main music clip at the start of the project.
+# Scene documents
+export_document|Write an editable Scene or project document and its metadata as two JSON files in Scene Edits.
+read_project|Read the Scene, Set and media index, inspect controls before placing an object or get the entire timeline with its animation keys.
+read_scene|Read a Scene, a reusable Set or one layer. Include keys, inspect the available settings, or write a JSON copy to the project.
+compose_project|Create or revise several Scenes and Sets in one edit. Apply immediately or prepare a project proposal to compare first.
+propose_scene|Prepare a new or revised Scene or Set on a separate copy. Check the affected layers and preview the result before applying.
+apply_scene|Apply a Scene or Set proposal as one undo step or discard it.
+# Review and approval
+propose_text|Prepare a text change for comparison before accepting it.
+propose_keys|Prepare a draft of new animation keys for review.
+apply_draft|Switch between the original and draft, keep the draft or discard it.
+review_audio|Listen to up to eight seconds of the mix or one clip. The playhead stays put. The response can include a WAV file or levels for each tick.
+review_scene|Check finished frames, motion or cuts in a Scene. To inspect its 3D space, choose view=3d and supply eye and aim points.
+review_set|Inspect a Set from an angle you choose. Omit the position and target to fit its objects. Check a parent Scene to see the final shot.
+capture_workspace|Capture a local PNG of the editor window and its current preview.
+# Editor and playback
+open_view|Switch the editor view and move the playhead.
+set_editor_view|Move around a paused view, show a composition guide or select a Puppet pin. The shot and exported picture stay the same.
+frame_selection|Bring the selected object into view without changing the shot.
+inspect_control|Reveal an object and its properties in the Inspector and timeline.
+navigate_timeline|Fit, filter or zoom the visible part of the timeline.
+set_preview|Choose when to show a live picture or a matching rendered preview.
+preview_cache|Check the preview cache or change whether it renders ahead during playback.
+set_preview_volume|Change the listening level on this computer. This affects other projects too.
+set_editor_theme|Change the editor’s light or dark appearance on this computer.
+# Export
+export_captions|Write a separate SRT, WebVTT or LRC file for a scene.
+preview_frame|Render one frame to a PNG file. Specify a scene or a placement for a particular view.
+render_range|Export an inclusive interval from the starting scene, another scene or a placement.
+job_status|Follow a render and check the encoder, progress, attempts and reason for any hardware fallback.

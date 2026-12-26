@@ -1,0 +1,65 @@
+// rekala: {"kind":"effect","description":"Midnight. A brass clock hand sweeps the live shot into a midnight-blue engraving. Animate Sweep from 0 to 360. Fade Hand opacity to leave the print.","parameters":[{"id":"sweep","label":"Sweep","kind":"number","default":120,"min":0,"max":360,"step":0.1,"unit":"°","help":"Clockwise travel from Start. Use linear keys from 0 to 360 for one turn. Reverse the keys to erase the ink."},{"id":"start","label":"Start","kind":"angle","default":0,"min":-180,"max":180,"step":0.1,"unit":"°","help":"Sets the first edge. Zero is twelve o'clock, 90 is three."},{"id":"pivotX","label":"Pivot X","default":50,"min":0,"max":100,"step":0.1,"unit":"%","help":"Horizontal position from the left edge."},{"id":"pivotY","label":"Pivot Y","default":50,"min":0,"max":100,"step":0.1,"unit":"%","help":"Vertical position from the top edge."},{"id":"hand","label":"Hand opacity","default":1,"min":0,"max":1,"step":0.01,"help":"Fade the hand, counterweight and pin together while keeping the ink."},{"id":"width","label":"Hand width","default":11,"min":3,"max":28,"step":0.5,"unit":"px","help":"Width at the hub, measured at 1080 lines. Scales all the brass details."},{"id":"ink","label":"Ink strength","default":0.96,"min":0,"max":1,"step":0.01,"help":"How much of the original shot the blue engraving replaces."},{"id":"bleed","label":"Edge bleed","default":9,"min":0,"max":45,"step":0.5,"unit":"px","help":"Capillary spread at the advancing edge, measured at 1080 lines. Zero makes a clean edge."},{"id":"spacing","label":"Hatch spacing","default":6,"min":3,"max":24,"step":0.25,"unit":"px","help":"Distance between engraved lines at 1080 lines. Increase for a coarser print."},{"id":"mix","label":"Mix","default":1,"min":0,"max":1,"step":0.01,"help":"Fade the entire effect. Zero returns the original camera image."}]}
+// Paper dimensions are normalized to 1080 lines. Positive Y points down.
+fn ink_noise(p:vec2f)->f32 {
+    let v = fract(p.xyx*vec3f(0.1031,0.1030,0.0973));
+    let hash = v + vec3f(dot(v,v.yzx+vec3f(33.33)));
+    return fract((hash.x+hash.y)*hash.z);
+}
+fn ink_fibres(p:vec2f)->f32 {
+    let cell = floor(p);
+    let t = smoothstep(vec2f(0.),vec2f(1.),fract(p));
+    return mix(mix(ink_noise(cell),ink_noise(cell+vec2f(1.,0.)),t.x),
+               mix(ink_noise(cell+vec2f(0.,1.)),ink_noise(cell+vec2f(1.)),t.x),t.y);
+}
+fn ink_rule(phase:f32,density:f32)->f32 {
+    let feather = max(0.001,fwidth(phase));
+    let d = abs(fract(phase)-0.5)*2.;
+    let line = 1.-smoothstep(density-feather,density+feather,d);
+    return mix(line,density,smoothstep(0.25,0.6,feather));
+}
+fn shade(uv:vec2f)->vec4f {
+    let src = source(uv);
+    let color = straight(src);
+    let px = 1080./look.size.y;
+    let aa = px*0.65;
+    let paper = uv*look.size.xy*px;
+    let p = paper-0.01*vec2f(param_pivotX(),param_pivotY())*look.size.xy*px;
+    let sweep = param_sweep();
+    let first = radians(param_start());
+    let turn = radians(param_start()+sweep);
+    let along = dot(p,vec2f(sin(turn),-cos(turn)));
+    let across = dot(p,vec2f(cos(turn),sin(turn)));
+    let entry = dot(p,vec2f(cos(first),sin(first)));
+    let bloom = smoothstep(0.,6.,min(sweep,360.-sweep))*smoothstep(0.,32.,along);
+    let wet = bloom*param_bleed();
+    let rag = 0.74*ink_fibres(paper/21.)+0.26*ink_fibres(paper/4.);
+    let exitEdge = wet*(2.*rag-0.72)-across;
+    let arc = select(max(entry,exitEdge),min(entry,exitEdge),sweep<=180.);
+    let covered = select(select(smoothstep(-aa,aa,arc),1.,sweep>=360.),0.,sweep<=0.);
+    let pool = bloom*saturate(param_bleed()/4.)*(1.-smoothstep(0.,2.*wet+px,abs(exitEdge)));
+    let tone = saturate(dot(color,vec3f(0.2126,0.7152,0.0722)));
+    let tooth = ink_noise(floor(paper/max(1.,px)))-0.5;
+    let dark = saturate(1.-sqrt(tone)+0.055*tooth);
+    let plate = paper/max(3.,param_spacing());
+    let fine = ink_rule(dot(plate,vec2f(0.6,0.8)),saturate(1.24*dark));
+    let hatch = ink_rule(dot(plate,vec2f(-0.89,0.45)),saturate(2.*dark-0.95));
+    let pigment = mix(dark,max(fine,hatch),0.58);
+    let blue = vec3f(0.009,0.028,0.084);
+    let stock = vec3f(0.95,0.842,0.635)*(1.+tooth*0.075);
+    let ink = mix(stock,blue,saturate(pigment+0.65*pool));
+    let engraving = mix(color,ink,covered*param_ink());
+
+    // The tapered brass hand and open counterweight use the same rotation.
+    let w = max(3.,param_width());
+    let halfWidth = w*mix(0.5,0.18,saturate(along/650.));
+    let radius = length(p);
+    let counter = length(vec2f(across,along+5.5*w));
+    let shaft = min(halfWidth-abs(across),along+5.5*w);
+    let border = max(max(shaft,1.32*w-counter),1.7*w-radius);
+    let inside = smoothstep(-aa,aa,min(border,counter-0.76*w));
+    let brass = mix(vec3f(0.53,0.182,0.034),vec3f(1.,0.82,0.39),saturate(0.5-across/w));
+    let blade = mix(blue,brass,smoothstep(-aa,aa,border-0.12*w));
+    let ring = mix(blade,blue,smoothstep(-aa,aa,0.94*w-radius));
+    let pin = mix(ring,brass,smoothstep(-aa,aa,0.53*w-radius));
+    return rgba(mix(color,mix(engraving,pin,inside*param_hand()),param_mix()),src.a);
+}

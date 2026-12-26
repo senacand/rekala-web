@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" role="img" aria-labelledby="title desc">
+  <title id="title">Rekala Studio</title>
+  <desc id="desc">Two musical notes turn around a fixed diamond keyframe.</desc>
+  <g transform="translate(12 12)"><g id="On-the-beat" fill="#F54821">
+    <path id="First-note" d="M94 140L54 100L94 60V6L6 50V78L32 65V99.85C16.18 106.943 6 122.663 6 140C6 164.301 25.699 184 50 184C74.301 184 94 164.301 94 140Z"/>
+    <path id="Second-note" transform="rotate(180 100 100)" d="M94 140L54 100L94 60V6L6 50V78L32 65V99.85C16.18 106.943 6 122.663 6 140C6 164.301 25.699 184 50 184C74.301 184 94 164.301 94 140Z"/>
+    <path id="Keyframe" d="M100 72L128 100L100 128L72 100Z"/>
+  </g></g>
+</svg>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="{{site}}">
+  <meta property="og:url" content="{{site}}">
+  <meta name="theme-color" content="#111214">
+  <title>Rekala Studio — 2D and 3D video editor for Windows</title>
+  <meta name="description" content="Create and edit videos on Windows. Cut footage, animate titles and build 3D scenes on one timeline. Try the presets and download an editable project.">
+  <meta property="og:title" content="Rekala Studio — Make and edit videos in 2D &amp; 3D">
+  <meta property="og:description" content="Create and edit videos on Windows. One timeline for footage, 2D graphics, 3D scenes and sound.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{site}}media/social.jpg">
+  <meta property="og:image:alt" content="Edit videos in 2D and 3D. A vermilion cassette with an inked label.">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{site}}media/social.jpg">
+  <link rel="icon" href="brand/Rekala-Studio.ico" sizes="any">
+  <link rel="icon" href="brand/Rekala-Studio-Symbol.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="brand/Rekala-Studio-256.png">
+  <link rel="stylesheet" href="type.css">
+  <link rel="preload" href="media/cassette.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="direction.css">
+  <noscript>
+    <style>
+      .editor-toggle,.motion-toggle,.menu-toggle,.view-step,.window-loupe,.types,.contact,.pager,#compare,.direction-demos,.answers h3 i{display:none}
+      .tour{pointer-events:none}
+      #inspect{cursor:default}
+      .hero *{animation:none!important}
+      @media(max-width:750px){.nav-row #nav-links{display:flex;position:static;padding:0;border:0;box-shadow:none}.nav-row #nav-links a{display:none;border:0}.nav-row #nav-links a:last-child{display:flex;font-size:14px}.nav-row{gap:5px}.nav-right{margin:0}}
+    </style>
+  </noscript>
+  <script src="release.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="direction.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="logo" href="#top" aria-label="Rekala Studio home"><img src="brand/Rekala-Studio-on-dark.svg" width="1129" height="144" alt="Rekala Studio"></a>
+      <nav id="nav-links" aria-label="Main">
+        <a href="#editor">Editor</a>
+        <a href="#presets">Presets</a>
+        <a href="#agents">AI workflows</a>
+        <a href="docs/index.html">Docs <i data-icon="arrow-up-right"></i></a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn nav-download" href="#download">Download <i data-icon="arrow-down"></i></a>
+        <button class="menu-toggle icon-btn" aria-label="Open navigation" aria-controls="nav-links" aria-expanded="false"><i data-icon="menu"></i><i data-icon="x"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="intro">
+      <section class="hero wrap" aria-labelledby="hero-heading">
+        <div class="pitch">
+          <h1 id="hero-heading" aria-label="Make and edit videos in 2D and 3D."><span class="verb-line" aria-hidden="true"><span class="verbs"><span>Edit</span><span>Make</span></span><span class="subject">videos</span></span><br>in <em>2D &amp; 3D.<svg class="scribble" viewBox="0 0 370 28" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 21C76 5 237-2 342 6Q364 8 366 12C270 8 117 11 16 24L3 24L12 21Z"/>
+            <path d="M42 25C130 13 287 13 340 18Q198 13 36 28Z"/>
+          </svg></em></h1>
+          <p><a href="#editor" data-start-view="edit">Edit your footage</a> into polished videos ready to share on social media. Or <a href="#editor" data-start-view="far">build a scene from scratch</a> with 2D layers, 3D sets and cameras.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="{{installer}}" data-release="installer"><span class="windows" aria-hidden="true"></span>Download for Windows</a>
+            <a class="btn watch" data-watch href="media/mixtape.mp4" aria-haspopup="dialog" aria-label="Watch the 12-second cassette demo"><span class="play-ring"><i data-icon="play"></i></span>Watch demo</a>
+          </div>
+          <div class="edition"><a href="{{notes}}" data-release="notes" data-release-version title="Release notes">{{version}}</a> <span>·</span> Windows 10 &amp; 11 <span>·</span> 64-bit</div>
+        </div>
+        <div class="cover">
+          <div class="artwork" aria-hidden="true">
+            <div class="aura"></div>
+            <div class="halftones"></div>
+            <svg class="trail" viewBox="0 0 940 600" fill="none">
+              <path class="orbit" d="M-60 465 C65 567 168 248 328 363 S757 560 986 128"/>
+              <path class="orbit two" d="M-60 463 C65 548 168 230 328 337 S757 535 986 81"/>
+            </svg>
+            <img class="cover-still" fetchpriority="high" width="1500" height="1140" alt="" src="media/cassette.webp">
+            <video class="cover-loop" data-src="media/loop.webm" width="1080" height="820" loop muted playsinline preload="none" disablepictureinpicture></video>
+            <svg class="ink" viewBox="0 0 800 608" fill="none">
+              <g class="zaps" stroke="currentColor" stroke-linecap="round">
+                <path d="M155 149Q139 134 119 127" stroke-width="6"/><path d="M174 131Q164 110 149 91" stroke-width="6.5"/><path d="M200 119Q196 106 197 90" stroke-width="5"/>
+              </g>
+              <path class="star st1" d="M690 34Q688 70 652 84Q690 81 703 121Q700 84 741 70Q700 76 690 34Z" stroke="currentColor" stroke-linejoin="round" stroke-width="4.5"/>
+              <path class="star st2" d="M748 97Q744 117 729 122Q750 121 754 142Q758 121 772 117Q753 115 748 97" fill="currentColor"/>
+              <path class="star st3" d="M83 392Q82 419 54 429Q84 424 95 455Q94 427 124 416Q97 422 83 392Z" stroke="currentColor" stroke-linejoin="round" stroke-width="4"/>
+              <path class="star st4" d="M64 452Q61 466 48 470Q63 469 67 485Q68 471 82 466Q68 468 64 452" fill="currentColor"/>
+            </svg>
+          </div>
+          <button id="motion" class="motion-toggle" aria-label="Pause background animation" title="Pause background animation"><i data-icon="pause"></i><i data-icon="play"></i></button>
+        </div>
+      </section>
+      <section id="editor" class="wrap editor" aria-labelledby="editor-heading">
+        <h2 class="sr" id="editor-heading">Explore the editor</h2>
+        <div class="editor-toolbar">
+          <div class="tour" role="group" aria-label="Explore the editor">
+            <button class="view" data-view="edit" aria-pressed="true">
+              <span class="tour-title"><i data-icon="scissors"></i><span>Video<span class="view-long"> edit</span></span></span>
+            </button>
+            <button class="view" data-view="angle" aria-pressed="false">
+              <span class="tour-title"><i data-icon="layers"></i><span>2D<span class="view-long"> canvas</span></span></span>
+            </button>
+            <button class="view" data-view="far" aria-pressed="false">
+              <span class="tour-title"><i data-icon="box"></i><span>3D<span class="view-long"> scene</span></span></span>
+            </button>
+            <button class="view" data-view="vertical" aria-pressed="false">
+              <span class="tour-title"><i data-icon="smartphone"></i>Vertical</span>
+            </button>
+          </div>
+          <button class="icon-btn editor-toggle" aria-label="Pause editor preview"><i data-icon="pause"></i><i data-icon="play"></i></button>
+        </div>
+        <div class="window" id="editor-panel">
+          <button class="view-step back" aria-label="Previous editor view"><i data-icon="arrow-left"></i></button>
+          <button id="inspect" aria-label="Enlarge editor recording" aria-haspopup="dialog">
+            <span id="editor-surface">
+              <img id="editor-photo" width="1860" height="1240" src="media/edit.webp" alt="The editor drags a waterfall clip after a meadow shot, adds a Yosemite title, then plays the cut with a typewriter animation.">
+              <video id="editor-clip" muted playsinline preload="none" width="1860" height="1240" aria-hidden="true" disablepictureinpicture></video>
+            </span>
+            <span class="window-loupe"><i data-icon="maximize-2"></i></span>
+          </button>
+          <button class="view-step forward" aria-label="Next editor view"><i data-icon="arrow-right"></i></button>
+        </div>
+
+        <div class="project-link">
+
+          <a class="play-project" hidden data-watch href="media/mixtape.mp4" aria-haspopup="dialog"><span class="play-ring"><i data-icon="play"></i></span>Play the music video <span class="project-detail">12 seconds · 6 shots · 2 formats</span></a>
+          <a class="inline project-file" href="samples/Weekend.zip" download>Get the editable project <i data-icon="download"></i></a>
+        </div>
+      </section>
+    </div>
+    <section class="presets paper" id="presets" aria-labelledby="preset-heading">
+      <div class="wrap preset-grid">
+        <div class="preset-info">
+          <div class="eyebrow"><i data-icon="sparkles"></i>Preset library</div>
+          <h2 id="preset-heading">Built-in<br><em>presets.</em></h2>
+          <p>With hundreds of built-in effects, text styles, transitions and motion presets, it’s easy to give your videos a look all your own.</p>
+          <div class="types" role="group" aria-label="Preview a preset category">
+            <button data-kind="effects" aria-pressed="true"><i data-icon="blend"></i>Effects<i data-icon="arrow-right"></i></button>
+            <button data-kind="text" aria-pressed="false"><i data-icon="type"></i>Text styles<i data-icon="arrow-right"></i></button>
+            <button data-kind="transitions" aria-pressed="false"><i data-icon="panels-left-bottom"></i>Transitions<i data-icon="arrow-right"></i></button>
+            <button data-kind="motion" aria-pressed="false"><i data-icon="spline"></i>Motion<i data-icon="arrow-right"></i></button>
+          </div>
+          <a id="catalog" class="inline" href="docs/catalogue.html">Browse all effects <i data-icon="arrow-up-right"></i></a>
+        </div>
+        <div class="lab">
+          <div id="preset-stage">
+            <img id="preset-picture" width="1120" height="630" src="presets/duotone.webp" alt="Duotone changes the blue background and cream title to purple and pink." loading="lazy">
+            <video id="preset-clip" muted playsinline loop hidden preload="none" aria-label="Animated example"></video>
+            <img id="compare-effect" width="1120" height="630" alt="" hidden src="presets/original.webp" loading="lazy">
+            <div id="type-stage" hidden>
+              <img src="media/valley.webp" alt="" width="1280" height="720" loading="lazy">
+              <label class="type-fit" data-style="punch">
+                <span id="type-measure" aria-hidden="true">Yosemite</span>
+                <input id="type-title" type="text" aria-label="Preview title" value="Yosemite" maxlength="32" placeholder="Your title" spellcheck="false" autocomplete="off">
+              </label>
+              <button id="edit-title"><i data-icon="pencil"></i>Edit title</button>
+            </div>
+            <button id="compare" aria-pressed="false"><i data-icon="eye"></i><span>Original</span></button>
+            <button id="preset-toggle" aria-label="Pause preview" hidden><i data-icon="pause"></i><i data-icon="play"></i></button>
+          </div>
+          <div class="lab-toolbar">
+            <div aria-live="polite" aria-atomic="true"><span id="preset-title">Duotone</span></div>
+            <div class="pager">
+              <button class="prev" aria-label="Previous example"><i data-icon="arrow-left"></i></button>
+              <button class="next" aria-label="Next example"><i data-icon="arrow-right"></i></button>
+            </div>
+          </div>
+          <div class="contact" role="group" aria-label="Choose a preview"></div>
+        </div>
+      </div>
+    </section>
+    <section class="agents wrap" id="agents" aria-labelledby="agent-heading">
+      <div class="agent-intro">
+        <div class="eyebrow"><i data-icon="mcp"></i>You’re the director</div>
+        <h2 id="agent-heading">Built for <em>AI workflows.</em></h2>
+        <p>We built Rekala Studio from the ground up so you and your AI agent can work together. Describe the shot you have in mind. With MCP and declarative editing, your agent can turn your direction into cuts, titles and camera moves you can fine-tune yourself.</p>
+      </div>
+      <div class="workflow">
+        <div class="direction-demos" role="group" aria-label="Recorded examples of edits made with an AI agent">
+          <div class="direction-top">
+            <div class="directions-choose" role="group" aria-label="Choose an example">
+              <button data-reel="edit" aria-pressed="true"><i data-icon="scissors"></i>Video edit</button>
+              <button data-reel="orbit" aria-pressed="false"><i data-icon="orbit"></i>3D camera</button>
+            </div>
+            <a class="get-directions" href="samples/Road-Trip.zip" download aria-label="Get both edits as a Rekala Studio project" title="Download both editable examples"><span>Get both edits</span><i data-icon="download"></i></a>
+          </div>
+          <div class="direction-screen">
+            <video id="agent-video" width="1280" height="720" preload="none" muted playsinline disablepictureinpicture aria-hidden="true"></video>
+            <img class="direction-still" src="media/direct-edit.webp" alt="" width="1280" height="720" loading="lazy">
+            <div class="direction-overlay" aria-hidden="true">
+              <div class="direction-quote"></div>
+            </div>
+            <div class="direction-swipe" aria-hidden="true"></div>
+          </div>
+          <div class="direction-strip">
+            <button class="direction-play" aria-label="Play example"><i data-icon="play"></i><i data-icon="pause"></i></button>
+            <div class="directions-parts" role="group" aria-label="Jump to a step">
+              <button data-part="before" aria-pressed="true">Before</button>
+              <button data-part="prompt" aria-pressed="false">Prompt</button>
+              <button data-part="after" aria-pressed="false">After</button>
+            </div>
+            <button class="direction-replay" aria-label="Replay example" title="Replay example"><i data-icon="rotate-ccw"></i></button>
+            <button class="direction-sound" aria-label="Turn sound on"><i data-icon="volume-x"></i><i data-icon="volume-2"></i></button>
+          </div>
+          <p class="sr" data-caption="edit">A waterfall in Yosemite. “Cut to the beat. Add punchy zooms and big, bouncy text.” The shots change with the music as the words “Out of office. Into the wild.” bounce into view.</p>
+          <p class="sr" data-caption="orbit" hidden>A parked camper van. “Orbit the van and finish low by the headlights.” The camera swings from the side of the van to a low front angle.</p>
+        </div>
+        <noscript>
+          <p>Watch the recorded edits. <a class="inline" href="media/direct-edit.mp4">Cut a travel video to the beat</a> or <a class="inline" href="media/direct-orbit.mp4">orbit a 3D camper van</a>.</p>
+        </noscript>
+        <div class="explain">
+          <div class="answers">
+            <h3>Build a rough cut in one pass <i data-icon="plus"></i></h3>
+            <div class="answer" id="rough-cut">
+              <p>Describe the shots you want and where to cut. Your agent can send the whole sequence to Rekala Studio in one plan. You can still move every clip, layer and keyframe by hand.</p>
+              <a class="inline" href="docs/declarative.html">How declarative editing works <i data-icon="arrow-up-right"></i></a>
+            </div>
+            <h3>Build a custom animation <i data-icon="plus"></i></h3>
+            <div class="answer" id="custom-motion">
+              <p>Want a title that ripples with the bass? Your agent can write a Scripted Object in Python. You decide whether to run it, then adjust the ripple speed and strength in the Inspector.</p>
+              <a class="inline" href="docs/scripts.html">Explore Scripted Objects <i data-icon="arrow-up-right"></i></a>
+            </div>
+            <h3>Review the edit together <i data-icon="plus"></i></h3>
+            <div class="answer" id="review-edit">
+              <p>Pin a frame and tell your agent what feels off. It can check the surrounding shots, listen to the mix and prepare a draft. Compare both versions before you keep the change.</p>
+              <a class="inline" href="docs/review.html">Review a proposal <i data-icon="arrow-up-right"></i></a>
+            </div>
+          </div>
+          <div class="connect">
+            <a class="btn secondary" href="docs/assistant.html">Connect an agent <i data-icon="arrow-up-right"></i></a>
+            <a class="inline" href="docs/downloads/rekala-studio-skill.zip" download>Get the skill <i data-icon="download"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="finish" id="download" aria-labelledby="get-heading">
+      <div class="wrap download-panel">
+        <div class="finish-copy">
+          <div class="eyebrow"><i data-icon="hard-drive-download"></i>Windows · x64 · <a href="{{notes}}" data-release="notes" data-release-version title="Release notes">{{version}}</a></div>
+          <h2 id="get-heading">Get Rekala Studio.</h2>
+          <p>Start with your own footage or try the <a href="samples/Mixtape.zip" download>editable demo project</a>. Edit and export offline on your PC.</p>
+          <div class="actions">
+            <a class="btn primary" href="{{installer}}" data-release="installer"><span class="windows" aria-hidden="true"></span>Download for Windows</a>
+          </div>
+          <div class="fine">Unsigned installer <span>·</span> <a href="docs/installation.html">Installation help</a> <span>·</span> <a href="{{checksums}}" data-release="checksums">Checksums</a></div>
+        </div>
+        <div class="end-art" aria-hidden="true">
+          <img loading="lazy" src="media/end.webp" width="1200" height="912" alt="">
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="logo" href="#top"><img src="brand/Rekala-Studio-on-dark.svg" width="1129" height="144" alt="Rekala Studio"></a>
+      <nav aria-label="Resources">
+        <a href="docs/index.html">Documentation</a>
+        <a href="docs/downloads.html">Examples &amp; SDK</a>
+        <a href="docs/shortcuts.html">Shortcuts</a>
+        <a href="https://github.com/senacand/rekala-studio">GitHub</a>
+        <a href="licenses/Media-credits.txt">Media credits</a>
+        <a href="{{source}}" data-release="source">FFmpeg source</a>
+      </nav>
+      <span>© 2026 Rekala Studio</span>
+    </div>
+  </footer>
+  <dialog id="showreel" aria-labelledby="reel-title">
+    <div class="frame-head">
+      <h2 id="reel-title">Mixtape <small>Demo made in Rekala Studio</small></h2>
+      <div class="formats" role="group" aria-label="Choose a version of Mixtape">
+        <button data-format="wide" aria-label="Play widescreen version" aria-pressed="true" title="Widescreen"><i data-icon="rectangle-horizontal"></i>16:9</button>
+        <button data-format="tall" aria-label="Play vertical version" aria-pressed="false" title="Vertical"><i data-icon="smartphone"></i>9:16</button>
+      </div>
+      <button class="icon-btn close" aria-label="Close video" autofocus><i data-icon="x"></i></button>
+    </div>
+    <video controls preload="none" playsinline width="1920" height="1080" aria-label="Mixtape, a 12-second sample music video" aria-describedby="reel-description">
+      <track kind="captions" label="English" srclang="en" src="data:text/vtt;charset=utf-8,WEBVTT%0A%0A00%3A00%3A00.000%20--%3E%2000%3A00%3A03.200%0A%5BInstrumental%20%E2%80%A2%20warm%20chords%2C%20bass%20and%20drums%5D%0A%0A00%3A00%3A04.000%20--%3E%2000%3A00%3A07.000%0A%5BBright%20melody%20over%20a%20steady%20120%20BPM%20beat%5D%0A%0A00%3A00%3A10.000%20--%3E%2000%3A00%3A11.983%0A%5BDrums%20drop%20away%20as%20the%20chord%20fades%5D%0A">
+    </video>
+    <p id="reel-description" class="sr">An instrumental loop accompanies a turning cassette, three close-ups, animated words reading “Play it back”, a stack of tapes and “One more time”. The animated REWIND title returns on the last beat.</p>
+    <div class="cuts">
+      <div class="cut-list" role="group" aria-label="Jump to a scene">
+        <button data-time="0" aria-label="Rewind, 0 seconds" title="Rewind"><img width="360" height="202" loading="lazy" src="media/shot-0.webp" alt=""></button>
+        <button data-time="2" aria-label="Close-ups, 2 seconds" title="Close-ups"><img width="360" height="202" loading="lazy" src="media/shot-1.webp" alt=""></button>
+        <button data-time="4" aria-label="Kinetic type, 4 seconds" title="Kinetic type"><img width="360" height="202" loading="lazy" src="media/shot-2.webp" alt=""></button>
+        <button data-time="6" aria-label="Stack, 6 seconds" title="Stack"><img width="360" height="202" loading="lazy" src="media/shot-3.webp" alt=""></button>
+        <button data-time="9" aria-label="One more time, 9 seconds" title="One more time"><img width="360" height="202" loading="lazy" src="media/shot-4.webp" alt=""></button>
+        <button data-time="10" aria-label="End title, 10 seconds" title="End title"><img width="360" height="202" loading="lazy" src="media/shot-5.webp" alt=""></button>
+      </div>
+      <input class="wave" type="range" aria-label="Scrub through Mixtape" min="0" max="12" value="0" step="0.03333333333333333">
+      <div class="playhead" aria-hidden="true"></div>
+    </div>
+    <div class="frame-base"><a class="inline" href="samples/Mixtape.zip" download>Get the editable project <i data-icon="download"></i></a><span class="current-shot">Rewind</span></div>
+  </dialog>
+  <dialog id="lightbox" aria-label="Editor preview">
+    <div class="frame-head">
+      <div class="shot-navigation">
+        <button class="icon-btn" data-step="-1" aria-label="Previous recording" title="Previous recording (←)"><i data-icon="arrow-left"></i></button>
+        <button class="icon-btn" data-step="1" aria-label="Next recording" title="Next recording (→)"><i data-icon="arrow-right"></i></button>
+        <h2 id="view-title" aria-live="polite">Video edit</h2>
+        <span class="shot-count"></span>
+      </div>
+      <div class="lightbox-actions">
+        <button class="icon-btn editor-toggle" aria-label="Pause editor preview"><i data-icon="pause"></i><i data-icon="play"></i></button>
+        <button class="icon-btn magnify" aria-label="Zoom in" aria-pressed="false"><i data-icon="zoom-in"></i><i data-icon="zoom-out"></i></button>
+        <button class="icon-btn close" aria-label="Close recording" autofocus><i data-icon="x"></i></button>
+      </div>
+    </div>
+    <div class="viewport" tabindex="0"><div class="zoom-media"><img width="1860" height="1240" alt=""></div></div>
+  </dialog>
+</body>
+</html>
