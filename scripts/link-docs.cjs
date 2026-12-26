@@ -22,7 +22,7 @@ function linkDocs(root) {
       html = html.replace(
         /<p>Run the Windows installer,.*?<\/p>\s*<p>If you received the app as a ZIP file,.*?<\/p>/,
         '<p><a href="{{installer}}" data-release="installer">Download the Windows installer</a> for Windows 11 or Windows 10 build 19043 or later. Run the installer, then open <strong>Rekala Studio</strong> from the Start menu.</p>' +
-          '<p>The installer for <a href="{{notes}}" data-release="notes" data-release-version>{{version}}</a> is unsigned. You can compare its SHA-256 hash with the <a href="{{checksums}}" data-release="checksums">published checksums</a> before running it.</p>',
+          '<p>The installer is unsigned. Before running it, compare its SHA-256 hash with the <a href="{{checksums}}" data-release="checksums">published checksums</a>. See the <a href="{{notes}}" data-release="notes">release notes</a> for details.</p>',
       )
       html = html.replace(
         'The Windows application is a separate download.',

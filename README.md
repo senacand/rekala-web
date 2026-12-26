@@ -37,7 +37,7 @@ The page requests only public release metadata from GitHub, without credentials.
 
 The local build and pull request tests use the versions in [site.json](site.json) without network access after dependency installation. Update those versions when retiring an old download. Run `npm run build:release` to verify the current public release before deploying. Keep installer binaries and generated archives out of Git.
 
-The manual, skill and SDK describe a specific editor version. When adding documentation for a new version, check the examples and downloads against the corresponding editor tag. Update the signing notice if the Windows signing status changes.
+The manual and SDK download links stay the same across releases. When an editor feature changes, check the examples, skill and SDK against the published editor. Update the signing notice if the Windows signing status changes.
 
 ## Verify and deploy
 

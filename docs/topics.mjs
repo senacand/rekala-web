@@ -1,4 +1,4 @@
-import {books, lookup, release} from './book.mjs'
+import {books, lookup} from './book.mjs'
 import {icon, esc} from './figures.mjs'
 
 const link=(id,label,arrow='')=>{
@@ -57,7 +57,7 @@ const reading=[
  ['tutorials','graduation-cap','Tutorials','Work through an edit with sample files or your own footage.']
 ]
 export function homeStart(){
- return `<div class="welcome"><div class="howdy"><div class="platform"><i></i>Windows <span>·</span> Version ${release}</div>`
+ return `<div class="welcome"><div class="howdy"><div class="platform"><i></i>Windows</div>`
 }
 export function homeEnd(){
  return `<div class="start-links">${link('manual','Introduction','arrow-right')}${link('views','2D and 3D explained','arrow-up-right')}</div></div>

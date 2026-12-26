@@ -1,6 +1,5 @@
 // A page belongs to one book. Links between books can lead to a concept,
 // the setting that controls it or a worked example.
-export const release = '0.10.0'
 export const books = [
   { id:'manual', name:'Manual', icon:'book-open', sections:[
     ['The editor','panels-top-left',[

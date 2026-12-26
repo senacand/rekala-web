@@ -32,6 +32,7 @@ for (const file of chapters) {
   check((html.match(/<h1[\s>]/g)||[]).length===1,'Expected one title in '+file)
   check(!/\b(?:undefined|NaN)\b/.test(html.replace(/<pre[\s\S]*?<\/pre>/g,'')),'Unresolved value in '+file)
   check(!/Guide Home|Rekala Studio [Uu]ser [Gg]uide|Rekala Studio Guide/.test(html),'Old navigation in '+file)
+  check(!/\b(?:Rekala Studio|Creator SDK|Version|Rekala-Studio-Creator-)\s*v?\d+\.\d+\.\d+\b/i.test(html),'Product version in '+file)
   check(html.includes('aria-current="page"'),'No current page in '+file)
   check(!/::[a-z]+\||<p>~~~|<p>#{1,3} |<p>::\w+|>\[.+?\]\([^\s<>]+\)/.test(html),'Unexpanded markup in '+file)
   check(!/[A-Z]:[\\/]Users[\\/]|[A-Z]:[\\/]Projects[\\/]|file:\/\/\/|https?:\/\/localhost/i.test(html),'Local file path in '+file)
@@ -221,7 +222,7 @@ for(const [list,chapter,prefix,total] of [
   ['motion','motion','move-',32],['actions','mcp-tools','tool-',109]
 ]){
   const rows=inventory(list), file=chapter+'.html'
-  assert.equal(rows.length,total,'Check '+list+' for version 0.10.0')
+  assert.equal(rows.length,total,'Check the '+list+' inventory against the editor')
   for(const row of rows){
     const id=prefix+(list==='actions'?row.name:row.id)
     check(anchors.get(file).has(id),'Missing entry '+file+'#'+id)

@@ -44,8 +44,15 @@ for (const f of files) {
     for (const m of doc.matchAll(/\s(?:href|src|data-src|poster|data-movie)="([^"]+)"/gi)) link(f, m[1])
     for (const m of doc.matchAll(/<img\s[^>]*>/gi))
       if (!m[0].includes('alt=')) issues.push('Missing alt on ' + f + ': ' + m[0].slice(0, 75))
-    if (f.startsWith('docs/') && !doc.includes('data-site-header'))
-      issues.push('Docs page missing product navigation: ' + f)
+    if (f.startsWith('docs/')) {
+      if (!doc.includes('data-site-header')) issues.push('Docs page missing product navigation: ' + f)
+      const visible = doc.replace(/<[^>]+>/g, ' ')
+      if (
+        doc.includes('data-release-version') ||
+        /\b(?:Rekala Studio|Creator SDK|Version|Rekala-Studio-Creator-)\s*v?\d+\.\d+\.\d+\b/i.test(visible)
+      )
+        issues.push('Remove the product version from the manual: ' + f)
+    }
   }
   if (f.endsWith('.css')) {
     for (const m of body(f).matchAll(/url\(['"]?([^"')]+)['"]?\)/g)) link(f, m[1])

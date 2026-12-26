@@ -1,6 +1,6 @@
 # Installation and first launch
 
-Rekala Studio 0.10.0 runs on 64-bit Windows and renders with Direct3D 12 or Vulkan. The Windows build includes its own Python runtime and media tools. You can edit, animate and export without installing Python, opening Unity or connecting an AI assistant.
+Rekala Studio runs on 64-bit Windows and renders with Direct3D 12 or Vulkan. The Windows build includes its own Python runtime and media tools. You can edit, animate and export without installing Python, opening Unity or connecting an AI assistant.
 
 ## Opening the Windows app
 

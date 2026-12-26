@@ -109,7 +109,6 @@ summary::-webkit-details-marker{display:none}
 .tree details a,.mobile-tree details a{display:block;color:var(--muted);font-size:13px;font-weight:550;padding:7px 9px;border-radius:6px;line-height:1.5}
 .tree details a:hover,.mobile-tree details a:hover{background:var(--control-idle);color:var(--ink)}
 .tree details a[aria-current],.mobile-tree details a[aria-current]{background:var(--select-fill);color:var(--key);font-weight:700}
-.edition{margin:30px 9px 4px;color:var(--text-disabled);font-size:12px}
 .reader main{width:100%;max-width:calc(756px + 2 * var(--page));margin-inline:auto;min-width:0;padding:clamp(27px,3vw,52px) var(--page) 0}
 .reader.wide main{max-width:calc(1060px + 2 * var(--page))}
 .crumbs{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;line-height:1.5;font-weight:580;flex-wrap:wrap;margin:0 0 24px}

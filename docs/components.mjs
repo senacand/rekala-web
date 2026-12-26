@@ -1,4 +1,4 @@
-import {books, lookup, release} from './book.mjs'
+import {books, lookup} from './book.mjs'
 import {esc, icon} from './figures.mjs'
 
 const wordmark = `<a href="index.html" class="brand" aria-label="Rekala Studio Docs home">
@@ -25,8 +25,7 @@ function tree(p) {
   ${book.sections.map(([group,,items],i)=>`<details data-group="${book.id}-${i}" open>
     <summary>${esc(group)}${icon('chevron-down',14)}</summary>
     <div>${items.map(([id,title])=>navItem(id,title,p.id===id)).join('')}</div>
-  </details>`).join('')}
-  <div class="edition">Windows · Rekala Studio ${release}</div>`
+  </details>`).join('')}`
 }
 function crumbs(p){
  const mark=icon('chevron-right',13)
@@ -51,7 +50,7 @@ function reader(p){
  ${contents}
  ${nearby}
  </article>
- <footer class="foot"><a href="index.html">Rekala Studio Docs</a><span>Windows · ${release}</span><a href="#top">Back to top ${icon('arrow-up',14)}</a></footer>
+ <footer class="foot"><a href="index.html">Rekala Studio Docs</a><a href="#top">Back to top ${icon('arrow-up',14)}</a></footer>
  </main>
  ${!large&&links?`<aside class="rail"><div>On this page</div><nav aria-label="On this page">${links}</nav><a href="#top" class="back">${icon('arrow-up',15)} Back to top</a></aside>`:''}
  </div>`
@@ -77,7 +76,7 @@ const dialogs=`<dialog class="finder" aria-labelledby="search-label"><form metho
 export function layout(p) {
  const title=p.isHome?'Rekala Studio Documentation':p.title+' · Rekala Studio Docs'
  const intro=p.isHome?`<main id="content" class="portal" tabindex="-1">${p.contents}
-   <footer class="foot"><span>Rekala Studio Documentation · ${release}</span><a href="downloads.html#about-this-documentation">Credits</a><a href="#top">Back to top ${icon('arrow-up',15)}</a></footer>
+   <footer class="foot"><span>Rekala Studio Documentation</span><a href="downloads.html#about-this-documentation">Credits</a><a href="#top">Back to top ${icon('arrow-up',15)}</a></footer>
  </main>`:''
  return `<!doctype html>
 <html lang="en" data-theme="dark">

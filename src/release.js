@@ -72,8 +72,12 @@
   }
 
   async function refresh(doc, request) {
-    const pinned = doc.querySelector('[data-release-version]')?.textContent.trim().replace(/^v/, '')
-    if (!pinned || !semver.test(pinned)) return false
+    // The manual links to a release without displaying its version.
+    const notes = doc.querySelector('[data-release="notes"]')?.href
+    const prefix = base + '/tag/v'
+    if (!notes?.startsWith(prefix)) return false
+    const pinned = notes.slice(prefix.length)
+    if (!semver.test(pinned)) return false
     try {
       const response = await request(api, {
         credentials: 'omit',

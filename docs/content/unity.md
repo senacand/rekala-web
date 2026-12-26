@@ -10,7 +10,7 @@ To try an exported model without setting up Unity, [download the sample model](m
 
 Open the Unity project that contains the model. Check that its materials and textures display correctly there. The exporter has been tested with Unity 6 and lilToon 2.4.1.
 
-::download|Rekala-Studio-Creator-0.10.0.unitypackage|Download the Creator SDK|Version 0.10.0 · Unity Editor package
+::download|Rekala-Studio-Creator.unitypackage|Download the Creator SDK|Unity Editor package
 
 1. In Unity, choose **Assets → Import Package → Custom Package**.
 2. Select the downloaded `.unitypackage` and import the five files in **Editor**. You can [verify the download](downloads.html#verify-a-download) before importing.

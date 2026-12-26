@@ -81,8 +81,7 @@ async function run() {
         assert.equal(response.status(), 200)
         if (mode === 'published' || live) {
           await page
-            .locator('a[data-release-version]')
-            .filter({ hasText: 'v' + target.version })
+            .locator('a[data-release="installer"][href="' + target.links.installer + '"]')
             .first()
             .waitFor({ state: 'attached', timeout: 9000 })
         }
@@ -97,7 +96,7 @@ async function run() {
             assert.equal(await links.nth(i).getAttribute('href'), target.links[key])
         }
         const versions = await page.locator('[data-release-version]').allTextContents()
-        assert.deepEqual(versions, Array(path ? 1 : 2).fill('v' + target.version))
+        assert.deepEqual(versions, path ? [] : Array(2).fill('v' + target.version))
         if (!path) {
           assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), site)
           assert.equal(

@@ -127,6 +127,18 @@ test('a newer version updates both buttons, both labels and companion links as a
   }
 })
 
+test('the manual follows releases without a version label or a matching SDK filename', async () => {
+  const dom = page()
+  dom.targets['[data-release-version]'] = []
+  const { release, links } = fixture()
+  assert.equal(await refresh(dom, async () => Response.json(release)), true)
+  for (const key of ['installer', 'checksums', 'notes']) {
+    assert.equal(dom.querySelector('[data-release="' + key + '"]').href, links[key])
+  }
+  assert.deepEqual(dom.querySelectorAll('[data-release-version]'), [])
+  assert.equal(await refresh(dom, async () => Response.json(fixture('0.10.0').release)), false)
+})
+
 test('a blocked API, partial upload, invalid JSON or older version leaves all working links intact', async () => {
   const draft = fixture().release
   draft.draft = true

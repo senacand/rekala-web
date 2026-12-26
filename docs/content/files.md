@@ -6,7 +6,7 @@ Rekala Studio keeps imported files and editable scenes together in a project fol
 
 | File | What to do |
 | --- | --- |
-| `.rekala` | Rekala Studio reads this file when you open its folder. Keep this file with **Assets**. Projects saved under the older `.mvstudio` extension keep their original filename when you save. |
+| `.rekala` | Rekala Studio reads this file when you open its folder. Keep this file with **Assets**. |
 | `.rekalapackage` | Choose **File → Import package…**. Pick the [Scenes, Sets and assets](packages.html) you want to bring into this project. |
 | `.rekalascene` | Choose **File → Import scenes**. If the download is a ZIP, extract the whole folder first. The scene may need images, models or effects from that folder. |
 | `.rekalalook` | Choose **Scripts → Import** to add the [Rekala Look](looks.html). It can add an effect to a picture or a material to a model. |
@@ -15,10 +15,6 @@ Rekala Studio keeps imported files and editable scenes together in a project fol
 | `.srt` | Choose **File → Import subtitles**. Each subtitle becomes a [text layer](canvas.html#import-subtitles). |
 | `.py` | Choose **Scripts → Import**. [Read the Python script](scripts.html#review-code-before-running-it) before you enable it. |
 | `.unitypackage` | Open it in the Unity Editor to [install the Creator SDK](unity.html#install-the-sdk). |
-
-## Earlier projects
-
-Open the project folder as usual. Rekala Studio also reads `.mvscene`, `.mvpackage`, `.mvlook`, `.mvmat` and `.mvfont` files. Keep existing filenames and relative paths intact. A project can refer to both old and new files. Custom shaders written for Unity may need a WGSL version. See [Rekala Look](rekala-look.html).
 
 ## File types
 

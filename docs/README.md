@@ -1,6 +1,6 @@
 # Rekala Studio Documentation
 
-This is the source for the Windows 0.10.0 documentation. Visitors can open the [online manual](https://senacand.github.io/rekala-web/docs/) or use the local build. The static files in `dist` include the search index, typeface, examples and videos. The website runs independently of the Windows app.
+This folder contains the Rekala Studio documentation for Windows. Visitors can open the [online manual](https://senacand.github.io/rekala-web/docs/) or use the local build. The static files in `dist` include the search index, typeface, examples and videos. The website runs independently of the Windows app.
 
 [Writing for Rekala Studio](WRITING.md) explains what belongs on the home page, in the manual, in the reference and in a tutorial.
 
@@ -55,16 +55,16 @@ To compare the same shot in all three views, use `::views`. For a specific inter
 
 ## Updating the reference
 
-Use a disposable project with the editor version you’re documenting. Inspect the actual menus and values. The documentation build has no connection to a running instance of Rekala Studio.
+Use a disposable project to verify each change in the editor. Inspect the actual menus and values. The documentation build has no connection to a running instance of Rekala Studio.
 
 - `catalog-data.mjs` converts local MCP captures to the public effect, transition, pack, Inspector and tool lists. Run `node catalog-data.mjs <capture-folder>` with `fxparams.json`, `transitions.json`, `packs.json`, `pack-info.json`, `field-info.json` and `tools.json`. The normal build uses the checked-in results. Keep raw captures outside this site.
 - Write the short explanation for each tool in `data/mcp.txt`. Keep its name identical to the MCP command. Confirm the list of read-only commands against the editor.
 - For effects, capture the original frame and each change at the same tick. For picture transitions, use the same pair of scenes and center the change on the cut. `static/gallery` holds posters and silent previews. Keep the asset names in sync with the IDs in `library.mjs`.
 - For a motion preset, start from `Orbit.rekalascene`, apply the preset, then read the actual keys into `data/motion.json`. The example movies run at 60 fps, with 18 ticks before the first key. Check the jump buttons at the beginning, middle and end of the motion.
-- Use the [editor release](https://github.com/senacand/rekala-studio/releases) that matches the manual. Compare the files in `Skills/rekala-studio` and `SDK` with the downloads under `static/downloads/`. Compare the SDK ZIP and Unity package with the released copies. Match quoted code to the editable download. Keep the shader, recipe and built Rekala Look together in `BigDots.zip`.
+- Check the [latest stable editor](https://github.com/senacand/rekala-studio/releases/latest). Compare the files in `Skills/rekala-studio` and `SDK` with the downloads under `static/downloads/`. Compare the SDK ZIP and Unity package with the released copies. Match quoted code to the editable download. Keep the shader, recipe and built Rekala Look together in `BigDots.zip`.
 - Use only public examples. Check screenshots, labels, metadata and downloadable files for private names, file paths or project footage.
 
-When releasing a different editor version, update the version in `book.mjs` and `package.json`. Check the versioned inventory counts in `check.mjs` against that build before updating them.
+Keep product version numbers out of headings, instructions and download names. Update the manual when behavior changes. Check the inventory counts in `check.mjs` against the editor when adding or removing features.
 
 ## Verifying and distributing
 

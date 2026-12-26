@@ -1,6 +1,6 @@
 # Downloads
 
-Download practice scenes, editable source files and optional tools for Rekala Studio 0.10.0. You’ll need the [Windows application](installation.html) to open a scene. Rekala Studio includes a sample animation you can open with **Help → Add Daybreak example**.
+Download practice scenes, editable source files and optional tools for Rekala Studio. You’ll need the [Windows application](installation.html) to open a scene. Rekala Studio includes a sample animation you can open with **Help → Add Daybreak example**.
 
 If you opened this documentation from an extracted ZIP, you already have all the examples. Click a file below to see its location. Use **Copy file path** to paste the location into an import window.
 
@@ -71,7 +71,7 @@ Try the finished effect or [learn how to add the slider yourself](build-look.htm
 
 Follow the [installation instructions](unity.html#install-the-sdk) in the Unity project that contains your model. Choose the Unity package for a normal installation. The source ZIP contains the same Editor code for people who want to inspect or adapt it.
 
-::download|Rekala-Studio-Creator-0.10.0.unitypackage|Creator SDK 0.10.0|Import this package in Unity
+::download|Rekala-Studio-Creator.unitypackage|Creator SDK|Import this package in Unity
 
 ::download|Rekala-Studio-Creator-source.zip|Creator SDK source|C# source, Editor assembly definition and license
 
@@ -86,7 +86,7 @@ Follow the [installation instructions](unity.html#install-the-sdk) in the Unity 
 To check whether your file matches this documentation, open PowerShell in the folder where you saved the download. Replace the file name in the command with the one you want to check.
 
 ~~~powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath '.\Rekala-Studio-Creator-0.10.0.unitypackage'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\Rekala-Studio-Creator.unitypackage'
 ~~~
 
 Compare the **Hash** value with the line for that file below. Uppercase and lowercase letters mean the same thing. If the values differ, download a fresh copy from a source you trust before opening it.

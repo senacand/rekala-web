@@ -1,6 +1,5 @@
 {
   "name": "rekala-web",
-  "version": "0.10.0",
   "private": true,
   "description": "The Rekala Studio website, documentation and example projects.",
   "engines": {
