@@ -8,20 +8,16 @@ const link=(id,label,arrow='')=>{
 }
 // A short route to both parts of setup, even on a phone or an offline copy.
 export function assistantSetup() {
+  const step = (id, symbol, title, detail, action) => `<a href="#${id}">
+      ${icon(symbol,21)}
+      <strong>${esc(title)}</strong>
+      <span>${esc(detail)}</span>
+      <b>${esc(action)} ${icon('arrow-down',15)}</b>
+    </a>`
   return `<nav class="assistant-setup" aria-label="Assistant setup">
-    <a href="#connect-your-ai-app">
-      ${icon('plug',21)}
-      <strong>Connect MCP</strong>
-      <span>Your assistant can see and edit the open project.</span>
-      <b>Connection steps ${icon('arrow-down',15)}</b>
-    </a>
+    ${step('connect-your-ai-app', 'plug', 'Connect MCP', 'Your assistant can see and edit the open project.', 'Connection steps')}
     <i aria-hidden="true">${icon('plus',19)}</i>
-    <div>
-      ${icon('book-open',21)}
-      <strong><a href="#install-the-rekala-studio-skill">Install the Rekala Studio skill</a></strong>
-      <span>Use the Skills CLI, the Claude Code plugin or the ZIP.</span>
-      <a href="downloads/rekala-studio-skill.zip" download>Download the skill ${icon('download',15)}</a>
-    </div>
+    ${step('install-the-rekala-studio-skill', 'book-open', 'Install the Rekala Studio skill', 'Your assistant learns how to plan, edit and review a video.', 'Installation options')}
   </nav>`
 }
 const screens=[

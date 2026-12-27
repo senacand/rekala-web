@@ -183,12 +183,6 @@ if(location.protocol==='file:'){
     link.title='Show the file path'
     const label=$('strong',link)
     if(label)label.textContent=label.textContent.replace(/^Download /,'Find ')
-    else if(link.closest('.assistant-setup')) {
-      // Preserve the icon. In the offline docs the archive is already on disk.
-      const text=[...link.childNodes].find(node=>node.nodeType===Node.TEXT_NODE && node.textContent.trim())
-      if(text) text.textContent='Find the skill ZIP '
-      link.setAttribute('aria-label','Find the skill ZIP in the Rekala Studio documentation')
-    }
     else if(!link.children.length)link.textContent=link.textContent.replace(/^download /i,'use ')
     link.addEventListener('click',e=>{
       if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return

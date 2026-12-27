@@ -9,7 +9,7 @@ For the best results, connect your AI app to the open project and install the Re
 Choose an AI app that supports a local **Model Context Protocol (MCP)** server over **stdio**. This lets your AI app start the server that comes with Rekala Studio on your computer.
 
 1. Open the project you want to edit. For a first test, try the [built-in sample animation](start.html#open-the-example).
-2. Choose **Help → MCP settings**.
+2. Open **Help → MCP settings** and choose **Connect MCP**. If you see **Disconnect**, access is already enabled.
 3. Choose the option that matches your AI app in the table below. Paste what you copied into that app’s MCP settings, or run the copied Codex command in PowerShell.
 4. If the tools don’t appear, reconnect to Rekala Studio from your AI app. Keep the project open in Rekala Studio.
 

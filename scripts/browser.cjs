@@ -444,9 +444,20 @@ async function assistantSetup(browser, url, width) {
     ),
     'both setup steps fit the first screen',
   )
+  assert.equal(await top.locator('[download]').count(), 0)
+  for (const part of ['connect-your-ai-app', 'install-the-rekala-studio-skill']) {
+    const card = top.locator('a[href="#' + part + '"]')
+    // Click the call to action itself. It used to be a separate download link.
+    await card.locator('b').click()
+    await p.waitForFunction((id) => {
+      const y = document.getElementById(id).getBoundingClientRect().top
+      return location.hash === '#' + id && y >= 48 && y < innerHeight
+    }, part)
+  }
+  const archive = p.locator('a[download][href="downloads/rekala-studio-skill.zip"]')
+  assert.equal(await archive.count(), 1)
   if (url.startsWith('file:')) {
-    assert.equal((await top.locator('[download]').textContent()).trim(), 'Find the skill ZIP')
-    await top.locator('[download]').click()
+    await archive.click()
     await p.waitForSelector('.local-file[open]')
     assert.equal(
       await p.locator('.local-path').textContent(),
@@ -454,19 +465,11 @@ async function assistantSetup(browser, url, width) {
     )
     await p.keyboard.press('Escape')
   } else {
-    const [skill] = await Promise.all([p.waitForEvent('download'), top.locator('[download]').click()])
+    const [skill] = await Promise.all([p.waitForEvent('download'), archive.click()])
     assert.equal(skill.suggestedFilename(), 'rekala-studio-skill.zip')
     assert.equal(
       fs.statSync(await skill.path()).size,
       fs.statSync('dist/docs/downloads/rekala-studio-skill.zip').size,
-    )
-  }
-  for (const part of ['connect-your-ai-app', 'install-the-rekala-studio-skill']) {
-    await top.locator('a[href="#' + part + '"]').click()
-    await p.waitForFunction(
-      (id) =>
-        location.hash === '#' + id && document.getElementById(id).getBoundingClientRect().top < innerHeight,
-      part,
     )
   }
   await p.goto(

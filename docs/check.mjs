@@ -214,7 +214,10 @@ for(const group of [...fieldData('controls'),...fieldData('effects')]){
 check(fields['layers:feed'].find(([id])=>id==='source')[2]==='Camera ID','Feeds use named references in MCP')
 check(props.includes('class="fade-demo"') && props.includes('data-end>60</mark>'),'Missing interactive opacity example')
 const setup=load('assistant.html').split('<article>')[1] || load('assistant.html')
-check(setup.indexOf('class="assistant-setup"')>0 && setup.indexOf('href="downloads/rekala-studio-skill.zip"')<setup.indexOf('id="connect-your-ai-app"'),'Show both assistant setup steps and a direct download at the start')
+const steps=setup.match(/<nav class="assistant-setup"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || ''
+check(steps.includes('href="#connect-your-ai-app"') && steps.includes('href="#install-the-rekala-studio-skill"') && !steps.includes('download'),'Both setup cards should lead to instructions on this page')
+const archive='href="downloads/rekala-studio-skill.zip"'
+check(setup.split(archive).length===2 && setup.indexOf(archive)>setup.indexOf('id="manual-installation"') && setup.indexOf(archive)<setup.indexOf('id="check-the-connection-before-editing"'),'Offer the skill ZIP only under Manual installation')
 check(setup.indexOf('id="install-the-rekala-studio-skill"')<setup.indexOf('id="check-the-connection-before-editing"'),'Install the skill before the first test')
 check(anchors.get('assistant.html').has('give-the-assistant-the-studio-skill'),'Preserve existing links to skill installation')
 const home=load('index.html')
