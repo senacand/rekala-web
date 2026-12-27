@@ -109,6 +109,11 @@ async function run() {
       const docs = await page.goto(site + 'docs/')
       assert.equal(docs.status(), 200)
       assert.equal(await page.locator('[data-site-header] a').first().getAttribute('href'), '../index.html')
+      if (!live) {
+        // Stop new requests and let pending media routes finish before closing their request context.
+        await page.goto('about:blank')
+        await page.unrouteAll({ behavior: 'wait' })
+      }
       await page.close()
       console.log(mode, 'OK at', site, 'with v' + target.version)
     }

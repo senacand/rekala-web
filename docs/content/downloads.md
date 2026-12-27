@@ -77,7 +77,7 @@ Follow the [installation instructions](unity.html#install-the-sdk) in the Unity 
 
 ## Rekala Studio skill for AI assistants
 
-[Connect an assistant](assistant.html#connect-your-ai-app) to your project, then [install the skill](assistant.html#install-the-rekala-studio-skill) if your AI app supports it. Extract the **rekala-studio** folder with its subfolders intact.
+[Install the skill](assistant.html#install-the-rekala-studio-skill) with the Skills CLI or the Claude Code plugin. For a manual install, download the ZIP below and keep the **rekala-studio** folder intact.
 
 ::download|rekala-studio-skill.zip|Rekala Studio skill|MCP instructions, example projects and tools for building a Rekala Look
 

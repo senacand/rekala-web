@@ -186,6 +186,8 @@ code{tab-size:2}
 .code-bar{background:var(--soft);border-bottom:1px solid var(--ruled);padding:5px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
 .copy{display:flex;gap:.45em;align-items:center;padding:4px}
 pre{padding:18px;overflow:auto;white-space:pre;font-size:14px;line-height:1.68;scrollbar-width:thin}
+[data-terminal] pre{white-space:pre-wrap;text-wrap:balance;overflow-wrap:anywhere}
+[data-terminal] .hljs-attr{display:inline-block;max-width:100%}
 .hljs-attr,.hljs-name,.hljs-title,.hljs-attribute{color:var(--track-world)}
 .hljs-string,.hljs-selector-id{color:var(--key)}
 .hljs-literal,.hljs-number,.hljs-built_in{color:var(--highlight)}

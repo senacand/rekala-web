@@ -9,7 +9,7 @@ For the best results, connect your AI app to the open project and install the Re
 Choose an AI app that supports a local **Model Context Protocol (MCP)** server over **stdio**. This lets your AI app start the server that comes with Rekala Studio on your computer.
 
 1. Open the project you want to edit. For a first test, try the [built-in sample animation](start.html#open-the-example).
-2. Choose **Help → Connect MCP**. If you see **MCP settings**, open that instead.
+2. Choose **Help → MCP settings**.
 3. Choose the option that matches your AI app in the table below. Paste what you copied into that app’s MCP settings, or run the copied Codex command in PowerShell.
 4. If the tools don’t appear, reconnect to Rekala Studio from your AI app. Keep the project open in Rekala Studio.
 
@@ -27,7 +27,34 @@ If you already use other MCP servers, keep their entries. Add the Rekala Studio 
 
 ## Install the Rekala Studio skill
 
-The skill teaches your assistant how to build editable scenes, time cuts to the soundtrack and check its work in the preview. Install it once in each AI app you use.
+The skill teaches your assistant to build editable scenes, time cuts to the soundtrack and check the preview. Install it with the [Skills CLI](#skills-cli), the [Claude Code plugin](#claude-code-plugin) or a [ZIP file](#manual-installation). Choose one method per AI app and [connect MCP](#connect-your-ai-app) for each project.
+
+### Skills CLI
+
+With [Node.js](https://nodejs.org/) and [Git](https://git-scm.com/) installed, open a terminal in the folder where you work with your assistant. Run the [Skills CLI](https://skills.sh/docs/cli) and choose your AI app if prompted.
+
+~~~sh
+npx skills add senacand/rekala-studio
+~~~
+
+### Claude Code plugin
+
+This command adds the Rekala marketplace from GitHub and installs the skill for your Claude Code user account.
+
+~~~sh
+claude plugin install rekala-studio --marketplace senacand/rekala-studio
+~~~
+
+If Claude Code reports `unknown option '--marketplace'`, run these two commands instead.
+
+~~~sh
+claude plugin marketplace add senacand/rekala-studio
+claude plugin install rekala-studio@rekala
+~~~
+
+In an open Claude Code session, run `/reload-plugins` to load the skill.
+
+### Manual installation
 
 ::download|rekala-studio-skill.zip|Download the Rekala Studio skill|Instructions, examples and tools for your assistant
 
@@ -65,14 +92,14 @@ To compare the first cut with another version, ask for a [project proposal](revi
 
 ## If the assistant can’t see the project
 
-- **It connects but can’t find the skill.** Check that you copied the whole folder and that there’s only one `rekala-studio` folder between `skills` and `SKILL.md`.
+- **It connects but can’t find the skill.** If you used the Skills CLI, open the same folder in your AI app. For the Claude Code plugin, run `/reload-plugins`. For a manual install, check that the path ends in `skills/rekala-studio/SKILL.md`.
 - **It sees a different project.** Each connection points to one project folder. Open **MCP settings → Copy project path** and compare it with the path in your AI app.
 - **It stopped working after a move.** Copy the settings again if the project folder or the app moved. Both paths matter.
 - **It connects but has an old list of tools.** Reconnect to the server included with this copy of Rekala Studio. Ask the assistant to try `get_context`, `list_scenes` and `list_controls` in that order.
 
 ## Hide the connection button
 
-Choose **File → Preferences → MCP indicator → Hide**, then **Apply**. The connection keeps working. You can still open **Connect MCP** or **MCP settings** from **Help**.
+Choose **File → Preferences → MCP indicator → Hide**, then **Apply**. The connection keeps working. You can still open **Help → MCP settings**.
 
 ## Disconnect
 

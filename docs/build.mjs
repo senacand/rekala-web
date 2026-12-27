@@ -60,8 +60,12 @@ function promptBlock(text){
 md.renderer.rules.fence = (tokens,n)=>{
   const t=tokens[n], [lang,example]=t.info.trim().toLowerCase().split(/\s+/)
   if(lang==='prompt')return promptBlock(t.content.trim())
-  const code = highlighter.getLanguage(lang)?highlighter.highlight(t.content,{language:lang,ignoreIllegals:true}).value:esc(t.content)
-  const panel=`<div class="code" data-copy-block><div class="code-bar"><span>${esc(lang==='json'?'JSON':lang||'text')}</span>${copyButton('code')}</div><pre tabindex="0"><code data-copy-text>${code}</code></pre></div>`
+  const terminal = lang==='sh'
+  const label = terminal ? 'Terminal' : lang==='json' ? 'JSON' : lang || 'text'
+  // A copied command should wait for Enter when pasted into a terminal.
+  const text = terminal ? t.content.trimEnd() : t.content
+  const code = highlighter.getLanguage(lang)?highlighter.highlight(text,{language:lang,ignoreIllegals:true}).value:esc(text)
+  const panel=`<div class="code" data-copy-block${terminal?' data-terminal':''}><div class="code-bar"><span>${esc(label)}</span>${copyButton('code')}</div><pre tabindex="0"><code data-copy-text>${code}</code></pre></div>`
   if(lang==='json' && example==='title-fade')return demos.titleFade(JSON.parse(t.content),panel)
   return panel
 }

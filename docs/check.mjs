@@ -182,6 +182,8 @@ const queries=[
   ['Project packages','packages.html'],
   ['Rekala Studio skill','assistant.html#install-the-rekala-studio-skill'],
   ['Install skill','assistant.html#install-the-rekala-studio-skill'],
+  ['npx skills','assistant.html#skills-cli'],
+  ['Claude Code plugin','assistant.html#claude-code-plugin'],
   ['connect MCP','assistant.html#connect-your-ai-app'],
   ['Do I need AI?','collaboration.html'],
   ['Menu','commands.html']

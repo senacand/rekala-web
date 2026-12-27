@@ -278,6 +278,8 @@ export const aliases = {
   'export#pick-a-size-and-frame-rate': ['4K','export fps','1080p','resolution','change frame rate','output size'],
   downloads: ['download','example files','download the examples'],
   'assistant#install-the-rekala-studio-skill': ['install skill','Rekala Studio skill','download the skill','skill setup','install the Rekala Studio skill','SKILL.md','install Codex skill'],
+  'assistant#skills-cli': ['npx skills','npx skills add','npx skills add senacand/rekala-studio','Skills CLI'],
+  'assistant#claude-code-plugin': ['Claude Code plugin','install Claude plugin','Claude marketplace','Claude Code'],
   'assistant#connect-your-ai-app': ['connect Codex','AI setup','connect MCP'],
   'review#review-what-changed': ['draft','compare edits','before after'],
   'unity#install-the-sdk': ['Unity SDK','Creator SDK','unitypackage'],

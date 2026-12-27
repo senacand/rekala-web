@@ -19,7 +19,7 @@ export function assistantSetup() {
     <div>
       ${icon('book-open',21)}
       <strong><a href="#install-the-rekala-studio-skill">Install the Rekala Studio skill</a></strong>
-      <span>Your assistant learns how to plan, edit and review a video.</span>
+      <span>Use the Skills CLI, the Claude Code plugin or the ZIP.</span>
       <a href="downloads/rekala-studio-skill.zip" download>Download the skill ${icon('download',15)}</a>
     </div>
   </nav>`

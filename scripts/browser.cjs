@@ -418,6 +418,20 @@ async function assistantSetup(browser, url, width) {
   const p = await browser.newPage({ viewport: { width, height: 840 }, reducedMotion: 'reduce' })
   p.setDefaultTimeout(5000)
   await p.goto(url)
+  await p.click('.connect [href="docs/assistant.html#install-the-rekala-studio-skill"]')
+  await p.waitForURL('**/docs/assistant.html#install-the-rekala-studio-skill')
+  const commands = p.locator('[data-terminal]')
+  assert.deepEqual(await commands.locator('[data-copy-text]').allTextContents(), [
+    'npx skills add senacand/rekala-studio',
+    'claude plugin install rekala-studio --marketplace senacand/rekala-studio',
+    'claude plugin marketplace add senacand/rekala-studio\nclaude plugin install rekala-studio@rekala',
+  ])
+  await p.evaluate(() => document.fonts.ready)
+  assert.ok(
+    await commands.locator('pre').evaluateAll((els) => els.every((el) => el.scrollWidth <= el.clientWidth)),
+    'install commands fit without horizontal scrolling',
+  )
+  await p.goBack()
   await p.click('.connect [href="docs/assistant.html"]')
   await p.waitForURL('**/docs/assistant.html')
   await p.evaluate(() => document.fonts.ready)
@@ -473,7 +487,9 @@ async function assistantSetup(browser, url, width) {
     )
   }
   await p.close()
-  console.log('MCP setup, skill ZIP, section links and search results OK at ' + width + 'px.')
+  console.log(
+    'MCP setup, install commands, skill ZIP, section links and search results OK at ' + width + 'px.',
+  )
 }
 async function responsive(browser, url) {
   const p = await setup(browser, url, 1280, 800, { reducedMotion: 'reduce' })
