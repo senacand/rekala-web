@@ -16,6 +16,44 @@ const issues = []
 let count = 0
 const pages = [...files].filter((f) => f.endsWith('.html'))
 const fragments = new Map()
+const previewTitles = new Set()
+const previewDescriptions = new Set()
+function checkPreview(file, doc) {
+  const head = doc.split('</head>', 1)[0]
+  const url = config.site + (file === 'index.html' ? '' : file === 'docs/index.html' ? 'docs/' : file)
+  assert.deepEqual(
+    [...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((m) => m[1]),
+    [url],
+    file,
+  )
+  const tags = new Map()
+  for (const [, key, value] of head.matchAll(/<meta (?:property|name)="([^"]+)" content="([^"]*)"/g)) {
+    assert.ok(!tags.has(key), file + ': duplicate ' + key)
+    tags.set(key, value)
+  }
+  assert.equal(tags.get('og:url'), url, file)
+  assert.equal(tags.get('og:site_name'), 'Rekala Studio', file)
+  assert.equal(tags.get('og:type'), url.endsWith('/') ? 'website' : 'article', file)
+  assert.equal(tags.get('og:image'), config.site + 'media/social.jpg', file)
+  assert.equal(tags.get('twitter:card'), 'summary_large_image', file)
+  for (const field of ['title', 'description', 'image', 'image:alt']) {
+    const value = tags.get('og:' + field)
+    assert.ok(value?.trim(), file + ': missing ' + field)
+    assert.equal(tags.get('twitter:' + field), value, file + ': ' + field)
+  }
+  if (file === 'index.html') {
+    assert.equal(tags.get('og:description'), tags.get('description'))
+    assert.match(tags.get('description'), /AI assistant/)
+  } else {
+    assert.equal(
+      tags.get('og:title'),
+      /<title>([^<]+)<\/title>/.exec(head)[1].replaceAll('"', '&quot;'),
+      file,
+    )
+  }
+  previewTitles.add(tags.get('og:title'))
+  previewDescriptions.add(tags.get('og:description'))
+}
 for (const f of pages) {
   const ids = [...body(f).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
   fragments.set(f, new Set(ids))
@@ -41,6 +79,7 @@ function link(f, ref) {
 for (const f of files) {
   if (f.endsWith('.html')) {
     const doc = body(f)
+    checkPreview(f, doc)
     for (const m of doc.matchAll(/\s(?:href|src|data-src|poster|data-movie)="([^"]+)"/gi)) link(f, m[1])
     for (const m of doc.matchAll(/<img\s[^>]*>/gi))
       if (!m[0].includes('alt=')) issues.push('Missing alt on ' + f + ': ' + m[0].slice(0, 75))
@@ -67,10 +106,10 @@ for (const f of files) {
 }
 const html = body('index.html')
 assert.ok(html.includes('href="https://github.com/senacand/rekala-studio"'))
-for (const tag of html.matchAll(/<meta (?:name="twitter:image"|property="og:image") content="(.+?)"/gi))
-  assert.equal(tag[1], config.site + 'media/social.jpg')
+assert.equal(previewTitles.size, pages.length, 'Each shared page needs its own title')
+assert.equal(previewDescriptions.size, pages.length, 'Each shared page needs its own description')
 link('index.html', 'media/social.jpg')
-assert.ok(html.includes('rel="canonical" href="' + config.site + '"'))
+console.log('Checked canonical URLs and Open Graph and X previews for ' + pages.length + ' pages.')
 const icons = body('icons.js')
 for (const [, name] of html.matchAll(/data-icon="(.+?)"/g)) assert.ok(icons.includes('"' + name + '":'), name)
 const navText = html.slice(html.indexOf('<main'), html.indexOf('<section class="agents'))

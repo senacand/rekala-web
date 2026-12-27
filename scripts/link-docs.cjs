@@ -2,8 +2,9 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const { assetLinker } = require('./asset-urls.cjs')
+const { withSocialTags } = require('./social.cjs')
 
-function linkDocs(root) {
+function linkDocs(root, topics) {
   const linkAssets = assetLinker(root)
   let count = 0
   for (const name of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
@@ -44,7 +45,10 @@ function linkDocs(root) {
         '<p><a href="../index.html#download">Download Rekala Studio for Windows</a> or try the <a href="../samples/Mixtape.zip" download>editable cassette demo</a>. Extract the demo ZIP, then choose <strong>File → Open project</strong> and select the <strong>Mixtape</strong> folder.</p>\n<p>For agents and automation, the <a href="../samples/Mixtape-Plan.zip" download>cassette demo plan</a> includes the JSON scene descriptions, the original model, the soundtrack and instructions for previewing the plan in a new project.</p>\n<p>Download practice scenes,',
       )
     }
-    fs.writeFileSync(file, linkAssets(html))
+    const topic = topics[path.basename(name, '.html')]
+    if (!topic?.summary) throw Error('Missing documentation summary for ' + name)
+    const page = withSocialTags(linkAssets(html), 'docs/' + name, { description: topic.summary })
+    fs.writeFileSync(file, page)
     count++
   }
   console.log('Linked ' + count + ' local documentation pages.')

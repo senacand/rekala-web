@@ -5,6 +5,7 @@ const { files } = require('../src/release.js')
 const { resolveStable } = require('./published.cjs')
 const { linkDocs } = require('./link-docs.cjs')
 const { assetLinker } = require('./asset-urls.cjs')
+const { withSocialTags } = require('./social.cjs')
 const config = require('../site.json')
 
 const root = path.resolve(__dirname, '..')
@@ -50,16 +51,21 @@ async function build() {
   copy(path.join(root, 'src'), output)
   fs.mkdirSync(path.join(output, 'docs'))
   copy(path.join(docs, 'dist'), path.join(output, 'docs'))
-  linkDocs(path.join(output, 'docs'))
+  const { lookup } = await import('../docs/book.mjs')
+  linkDocs(path.join(output, 'docs'), lookup)
   const linkAssets = assetLinker(output)
-  const fields = { ...release.links, version: 'v' + release.version, site: config.site }
+  const fields = { ...release.links, version: 'v' + release.version }
   for (const name of ['index.html', 'docs/installation.html']) {
     const file = path.join(output, name)
     const html = fs.readFileSync(file, 'utf8').replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!Object.hasOwn(fields, key)) throw Error('Unresolved field ' + key)
       return fields[key]
     })
-    fs.writeFileSync(file, name === 'index.html' ? linkAssets(html) : html)
+    const page =
+      name === 'index.html'
+        ? withSocialTags(linkAssets(html), name, { title: 'Rekala Studio — Make and edit videos in 2D & 3D' })
+        : html
+    fs.writeFileSync(file, page)
   }
   fs.writeFileSync(path.join(output, '.nojekyll'), '')
   run(root, 'scripts/check.cjs')

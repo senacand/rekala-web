@@ -124,7 +124,7 @@ export const books = [
   ]}
 ]
 export const pages = [
-  {id:'index',section:'Home',title:'Rekala Studio Documentation',summary:'About Rekala Studio, its features and the documentation.',tags:'home documentation docs',book:'index',series:'Documentation'},
+  {id:'index',section:'Home',title:'Rekala Studio Documentation',summary:'Learn to edit footage, animate titles, film 3D scenes and work with an AI assistant in Rekala Studio.',tags:'home documentation docs',book:'index',series:'Documentation'},
   ...books.flatMap(({id:book,name:series,sections})=>sections.flatMap(([section,icon,items])=>
     items.map(([id,title,summary,tags=''])=>({id,title,summary,section,icon,book,series,tags}))))
 ]

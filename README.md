@@ -1,6 +1,6 @@
 # Rekala Studio website
 
-[Website](https://senacand.github.io/rekala-web/) · [Documentation](https://senacand.github.io/rekala-web/docs/) · [Editor source](https://github.com/senacand/rekala-studio) · [Windows releases](https://github.com/senacand/rekala-studio/releases)
+[Website](https://www.rekala.app/) · [Documentation](https://www.rekala.app/docs/) · [Editor source](https://github.com/senacand/rekala-studio) · [Windows releases](https://github.com/senacand/rekala-studio/releases)
 
 This repository contains the Rekala Studio homepage, editor recordings, documentation, code examples and sample projects. The [editor repository](https://github.com/senacand/rekala-studio) builds the Windows application and hosts its releases.
 
@@ -20,6 +20,7 @@ Open [127.0.0.1:4179](http://127.0.0.1:4179/). Set the `PORT` environment variab
 | To change | Edit |
 | --- | --- |
 | Homepage, demos and navigation | `src/index.html`, `src/app.js`, `src/style.css` |
+| Link previews | `scripts/social.cjs` uses the homepage description and the topic summaries in `docs/book.mjs`. The public URL comes from `site.json`. |
 | Recorded video, images and project downloads | `src/media/`, `src/presets/`, `src/samples/` |
 | Manual, tutorials and reference | [Docs source](docs/README.md) and [writing conventions](docs/WRITING.md) |
 | Skill, example files and Unity SDK | `docs/static/downloads/` |
@@ -44,7 +45,7 @@ The manual and SDK download links stay the same across releases. When an editor 
 A push to `master` tests and publishes the site through GitHub Pages. Pull requests run checks without deploying. Use **Settings → Pages → GitHub Actions** as the publishing source. The workflow uploads only `dist/`.
 
 - `npm test` checks release selection, the docs, downloads, anchors and asset paths.
-- `node scripts/pages-smoke.cjs` checks the project subpath with JavaScript disabled, a rate-limited API and a newer release. Add `--live` to check the published site.
+- `node scripts/pages-smoke.cjs` checks the public URL, share tags and release links with JavaScript disabled, a rate-limited API and a newer release. Add `--live` to check the published site.
 - `npm run test:browser` exercises the editor tour, player, presets, examples and responsive layouts.
 - `npm run test:a11y` runs automated accessibility checks. Review reported uncertainties manually.
 

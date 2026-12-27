@@ -1,6 +1,6 @@
 # Rekala Studio Documentation
 
-This folder contains the Rekala Studio documentation for Windows. Visitors can open the [online manual](https://senacand.github.io/rekala-web/docs/) or use the local build. The static files in `dist` include the search index, typeface, examples and videos. The website runs independently of the Windows app.
+This folder contains the Rekala Studio documentation for Windows. Visitors can open the [online manual](https://www.rekala.app/docs/) or use the local build. The static files in `dist` include the search index, typeface, examples and videos. The website runs independently of the Windows app.
 
 [Writing for Rekala Studio](WRITING.md) explains what belongs on the home page, in the manual, in the reference and in a tutorial.
 

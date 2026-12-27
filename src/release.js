@@ -104,7 +104,7 @@
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { api, files, parse, compare, refresh }
-  } else if (location.protocol === 'https:' && location.host === 'senacand.github.io') {
+  } else if (location.origin === 'https://www.rekala.app') {
     void refresh(document, fetch)
   }
 })()

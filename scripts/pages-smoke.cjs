@@ -1,4 +1,4 @@
-// Exercise the actual Pages prefix. Only --live contacts the deployed site.
+// Exercise the public domain. Only --live contacts the deployed site.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const { once } = require('node:events')
@@ -21,6 +21,21 @@ const sample = {
     digest: 'sha256:' + '1'.repeat(64),
     browser_download_url: demo.links[key],
   })),
+}
+
+async function checkPreview(page, path) {
+  const canonical = await page.locator('head link[rel="canonical"]').getAttribute('href')
+  assert.equal(canonical, site + path)
+  const content = (selector) => page.locator('head meta[' + selector + ']').getAttribute('content')
+  assert.equal(await content('property="og:url"'), canonical)
+  assert.equal(await content('property="og:image"'), site + 'media/social.jpg')
+  assert.equal(await content('name="twitter:image"'), site + 'media/social.jpg')
+  const title = await content('property="og:title"')
+  assert.equal(title, path ? await page.title() : 'Rekala Studio — Make and edit videos in 2D & 3D')
+  assert.equal(await content('name="twitter:title"'), title)
+  const summary = await content('property="og:description"')
+  assert.equal(await content('name="twitter:description"'), summary)
+  if (!path) assert.equal(summary, await content('name="description"'))
 }
 
 async function run() {
@@ -99,17 +114,12 @@ async function run() {
         }
         const versions = await page.locator('[data-release-version]').allTextContents()
         assert.deepEqual(versions, path ? [] : Array(2).fill('v' + target.version))
-        if (!path) {
-          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), site)
-          assert.equal(
-            await page.locator('meta[property="og:image"]').getAttribute('content'),
-            site + 'media/social.jpg',
-          )
-        }
+        await checkPreview(page, path)
       }
       if (!live) assert.equal(calls, mode === 'no-js' ? 0 : 2)
       const docs = await page.goto(site + 'docs/')
       assert.equal(docs.status(), 200)
+      await checkPreview(page, 'docs/')
       assert.equal(await page.locator('[data-site-header] a').first().getAttribute('href'), '../index.html')
       if (!live) {
         // Stop new requests and let pending media routes finish before closing their request context.
