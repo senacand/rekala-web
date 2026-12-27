@@ -5,6 +5,7 @@ const { once } = require('node:events')
 const { chromium } = require('playwright-core')
 const { files, api, parse } = require('../src/release.js')
 const { site } = require('../site.json')
+const { checkHeroMotion } = require('./hero-motion.cjs')
 const live = process.argv.includes('--live')
 const demo = files('42.0.1', '9.9.1')
 const sample = {
@@ -31,6 +32,7 @@ async function run() {
       await once(server, 'listening')
     }
     browser = await chromium.launch({ executablePath: process.env.PW_CHROME, headless: true })
+    if (server) await checkHeroMotion(browser, 'http://127.0.0.1:' + server.address().port + '/')
     const pinned = fs.readFileSync('dist/index.html', 'utf8')
     const current = files(
       /data-release-version[^>]*>v([0-9.]+)</.exec(pinned)[1],

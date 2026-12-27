@@ -668,11 +668,17 @@ h2 em {
   .orbit {
     animation: tape 16s linear infinite;
   }
-  .paused .hero * {
-    animation-play-state: paused !important;
+  .cover:not(.has-video) .cover-still {
+    animation: cassette-drift 6s ease-in-out infinite;
   }
+  .hero.paused *,
   .hero.rest * {
     animation-play-state: paused !important;
+  }
+}
+@keyframes cassette-drift {
+  50% {
+    transform: perspective(1100px) translateY(-3.5%) rotateY(-4deg) rotate(2.25deg);
   }
 }
 @keyframes draw {

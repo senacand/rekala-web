@@ -76,8 +76,7 @@
   window.addEventListener('resize', highlightNav)
   highlightNav()
 
-  // The fallback is a transparent still. Never put an opaque black video
-  // behind the cassette on devices that discard VP9 alpha.
+  const hero = $('.hero')
   const cover = $('.cover')
   const loop = $('.cover-loop')
   const motion = $('#motion')
@@ -138,13 +137,15 @@
     { threshold: [0, 0.32] },
   )
   onScreen.observe(editorSurface)
-  let heroPaused = reduced.matches || savingData
-  let clipPaused = !!heroPaused
-  let coverVisible = true,
-    stageVisible = false
-  const root = document.documentElement
+  // The headline and artwork can animate without downloading or playing video.
+  let heroPaused = reduced.matches
+  let clipPaused = Boolean(reduced.matches || savingData)
+  let heroVisible = false
+  let coverVisible = false
+  let stageVisible = false
   function motionLabels() {
-    root.classList.toggle('paused', !!heroPaused)
+    hero.classList.toggle('paused', heroPaused)
+    motion.hidden = reduced.matches && loop.hidden
     label(motion, heroPaused ? 'Play background animation' : 'Pause background animation')
     toggle.classList.toggle('paused', clipPaused)
     label(toggle, clipPaused ? 'Play preview' : 'Pause preview')
@@ -153,15 +154,13 @@
     const canPlay = !document.hidden && !$('dialog[open]')
     motionLabels()
     refreshFilm()
-    cover.parentNode.classList.toggle('rest', !coverVisible || !canPlay)
+    hero.classList.toggle('rest', !heroVisible || !canPlay)
     if (!heroPaused && coverVisible && canPlay && !loop.hidden) {
       if (!loop.hasAttribute('src')) loop.src = loop.dataset.src
       if (loop.paused)
         loop.play().catch((error) => {
-          if (error.name === 'NotAllowedError') {
-            heroPaused = true
-            motionLabels()
-          }
+          // Pausing while play() is pending also rejects its promise.
+          if (error.name !== 'AbortError') useImageLoop()
         })
     } else loop.pause()
     if (canPlay && stageVisible && !clipPaused && !clip.hidden) {
@@ -174,25 +173,32 @@
         })
     } else clip.pause()
   }
-  function useStill() {
+  function useImageLoop() {
+    if (loop.hidden) return
     loop.hidden = true
-    loop.pause()
     cover.classList.remove('has-video')
+    if (loop.hasAttribute('src')) {
+      // Release the pending download and avoid retrying on every scroll.
+      loop.removeAttribute('src')
+      loop.load()
+    }
+    motionLabels()
   }
-  if (!loop.canPlayType('video/webm; codecs="vp9"')) useStill()
-  loop.addEventListener('error', useStill)
+  if (savingData || !loop.canPlayType('video/webm; codecs="vp9"')) useImageLoop()
+  loop.addEventListener('error', useImageLoop)
   loop.addEventListener('playing', () => {
     if (cover.classList.contains('has-video') || loop.hidden) return
+    // Some decoders discard VP9 transparency and paint a black rectangle.
     const probe = document.createElement('canvas')
     probe.width = probe.height = 1
     try {
       const context = probe.getContext('2d', { willReadFrequently: true })
       context.drawImage(loop, 0, 0)
-      if (context.getImageData(0, 0, 1, 1).data[3] > 0) return useStill()
+      if (context.getImageData(0, 0, 1, 1).data[3] > 0) return useImageLoop()
     } catch {
       // file: URLs can forbid pixel reads even when playback is supported.
       if (/AppleWebKit/.test(navigator.userAgent) && !/Chrom(e|ium)/.test(navigator.userAgent))
-        return useStill()
+        return useImageLoop()
     }
     cover.classList.add('has-video')
   })
@@ -206,16 +212,19 @@
   })
   document.addEventListener('visibilitychange', refreshPlayback)
   reduced.addEventListener('change', () => {
-    heroPaused = clipPaused = editorPaused = reduced.matches
+    heroPaused = reduced.matches
+    clipPaused = editorPaused = Boolean(reduced.matches || savingData)
     refreshPlayback()
   })
   const playback = new IntersectionObserver((entries) => {
     for (const entry of entries) {
+      if (entry.target === hero) heroVisible = entry.isIntersecting
       if (entry.target === cover) coverVisible = entry.isIntersecting
       if (entry.target === stage) stageVisible = entry.isIntersecting
     }
     refreshPlayback()
   })
+  playback.observe(hero)
   playback.observe(cover)
   playback.observe(stage)
   refreshPlayback()

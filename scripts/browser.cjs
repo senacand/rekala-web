@@ -11,6 +11,7 @@ const local = pathToFileURL(path.resolve('dist/index.html')).href
 const capture = process.env.CAPTURE === '1'
 const issues = []
 const tourTiming = require('./tour-timing.json')
+const { checkHeroMotion } = require('./hero-motion.cjs')
 async function save(page, id) {
   if (!capture) return
   fs.mkdirSync('work', { recursive: true })
@@ -552,6 +553,7 @@ async function responsive(browser, url) {
   try {
     await assistantSetup(browser, url, 1440)
     await assistantSetup(browser, local, 390)
+    await checkHeroMotion(browser, url)
     await responsive(browser, url)
     await accessible(browser, local)
     await walkthrough(browser, url, false)
