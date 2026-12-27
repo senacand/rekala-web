@@ -119,7 +119,11 @@ for (const [name, expected] of [
 ]) {
   const page = body(name)
   assert.ok(!page.includes('{{') && !page.includes('Unsigned preview'))
-  assert.ok(page.includes('src="' + (name.startsWith('docs/') ? '../' : '') + 'release.js"'))
+  if (name === 'index.html') {
+    assert.match(page, /src="release\.js\?v=[a-f0-9]{12}"/)
+    assert.match(page, /src="app\.js\?v=[a-f0-9]{12}"/)
+    assert.match(page, /href="style\.css\?v=[a-f0-9]{12}"/)
+  } else assert.ok(page.includes('src="../release.js"'))
   for (const [key, times] of Object.entries(expected)) {
     assert.equal(
       page.split('href="' + release.links[key] + '" data-release="' + key + '"').length - 1,

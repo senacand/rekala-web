@@ -4,6 +4,7 @@ const { execFileSync } = require('node:child_process')
 const { files } = require('../src/release.js')
 const { resolveStable } = require('./published.cjs')
 const { linkDocs } = require('./link-docs.cjs')
+const { assetLinker } = require('./asset-urls.cjs')
 const config = require('../site.json')
 
 const root = path.resolve(__dirname, '..')
@@ -50,6 +51,7 @@ async function build() {
   fs.mkdirSync(path.join(output, 'docs'))
   copy(path.join(docs, 'dist'), path.join(output, 'docs'))
   linkDocs(path.join(output, 'docs'))
+  const linkAssets = assetLinker(output)
   const fields = { ...release.links, version: 'v' + release.version, site: config.site }
   for (const name of ['index.html', 'docs/installation.html']) {
     const file = path.join(output, name)
@@ -57,7 +59,7 @@ async function build() {
       if (!Object.hasOwn(fields, key)) throw Error('Unresolved field ' + key)
       return fields[key]
     })
-    fs.writeFileSync(file, html)
+    fs.writeFileSync(file, name === 'index.html' ? linkAssets(html) : html)
   }
   fs.writeFileSync(path.join(output, '.nojekyll'), '')
   run(root, 'scripts/check.cjs')

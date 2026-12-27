@@ -1,23 +1,10 @@
 // Bridge the copy bundled with the homepage. The standalone manual stays independent.
 const fs = require('node:fs')
 const path = require('node:path')
-const { createHash } = require('node:crypto')
-
-// A CDN may keep the last manual and search index for hours after a Pages update.
-// Include only the file content in the cache key so unchanged files stay cached.
-function manualAssets(root) {
-  const urls = new Map()
-  for (const name of fs.readdirSync(root).filter((name) => /\.(css|js)$/.test(name))) {
-    const hash = createHash('sha256')
-      .update(fs.readFileSync(path.join(root, name)))
-      .digest('hex')
-    urls.set(name, name + '?v=' + hash.slice(0, 12))
-  }
-  return urls
-}
+const { assetLinker } = require('./asset-urls.cjs')
 
 function linkDocs(root) {
-  const assets = manualAssets(root)
+  const linkAssets = assetLinker(root)
   let count = 0
   for (const name of fs.readdirSync(root).filter((name) => name.endsWith('.html'))) {
     const file = path.join(root, name)
@@ -57,10 +44,7 @@ function linkDocs(root) {
         '<p><a href="../index.html#download">Download Rekala Studio for Windows</a> or try the <a href="../samples/Mixtape.zip" download>editable cassette demo</a>. Extract the demo ZIP, then choose <strong>File → Open project</strong> and select the <strong>Mixtape</strong> folder.</p>\n<p>For agents and automation, the <a href="../samples/Mixtape-Plan.zip" download>cassette demo plan</a> includes the JSON scene descriptions, the original model, the soundtrack and instructions for previewing the plan in a new project.</p>\n<p>Download practice scenes,',
       )
     }
-    html = html.replace(/\b(href|src)="([\w.-]+\.(?:css|js))"/g, (match, attr, asset) =>
-      assets.has(asset) ? attr + '="' + assets.get(asset) + '"' : match,
-    )
-    fs.writeFileSync(file, html)
+    fs.writeFileSync(file, linkAssets(html))
     count++
   }
   console.log('Linked ' + count + ' local documentation pages.')
