@@ -1,6 +1,6 @@
 {
   "site": "https://www.rekala.app/",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "ffmpeg": "8.1.4",
-  "manifestSha256": "c3474c0432c890324abf0fe2f5c9136e1b51e563f725ba4240318b024ced275c"
+  "manifestSha256": "9bd3bed565dbf7067ab0f3212a08557f615966515cab1b0a7e657a90a41755f4"
 }
