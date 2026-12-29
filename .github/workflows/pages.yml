@@ -46,11 +46,34 @@ jobs:
         env:
           PW_CHROME: /usr/bin/google-chrome
         run: node scripts/pages-smoke.cjs
+      # The support challenge is public while active. Keep its value out of Git history.
+      # To take it down, remove REKALA_CF_2FA_VERIFY and redeploy master.
+      - name: Stage the optional Cloudflare domain check
+        id: domain_check
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && github.repository == 'senacand/rekala-web'
+        env:
+          CHALLENGE: ${{ secrets.REKALA_CF_2FA_VERIFY }}
+        run: |
+          if [[ -z "$CHALLENGE" ]]; then exit 0; fi
+          if [[ ! "$CHALLENGE" =~ ^[a-z0-9]{16}$ ]]; then
+            echo "::error::Invalid Cloudflare verification value"
+            exit 1
+          fi
+          # Pages includes every hidden path when enabled. Allow only our existing marker.
+          unexpected=$(find dist -mindepth 1 \( -type l -o -name '.*' ! -path dist/.nojekyll \) -print -quit)
+          if [[ -n "$unexpected" || ! -f dist/.nojekyll || -s dist/.nojekyll ]]; then
+            echo "::error::Unexpected hidden file or symlink in the site"
+            exit 1
+          fi
+          mkdir dist/.well-known
+          printf '%s' "$CHALLENGE" > dist/.well-known/cf-2fa-verify.txt
+          echo "include_hidden=true" >> "$GITHUB_OUTPUT"
       - name: Upload static files
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
+          include-hidden-files: ${{ steps.domain_check.outputs.include_hidden == 'true' }}
 
   deploy:
     name: Publish to GitHub Pages
