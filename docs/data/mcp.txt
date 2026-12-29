@@ -99,9 +99,9 @@ propose_text|Prepare a text change for comparison before accepting it.
 propose_keys|Prepare a draft of new animation keys for review.
 apply_draft|Switch between the original and draft, keep the draft or discard it.
 review_audio|Listen to up to eight seconds of the mix or one clip. The playhead stays put. The response can include a WAV file or levels for each tick.
-review_scene|Check finished frames, motion or cuts in a Scene. To inspect its 3D space, choose view=3d and supply eye and aim points.
-review_set|Inspect a Set from an angle you choose. Omit the position and target to fit its objects. Check a parent Scene to see the final shot.
-capture_workspace|Capture a local PNG of the editor window and its current preview.
+review_scene|Check frames, motion or cuts in a Scene. Request a guide to check margins or social overlays. To inspect the 3D space, choose view=3d and supply eye and aim points.
+review_set|Inspect a Set with an optional guide. Choose an angle or omit the position and target to fit its objects. Review the parent Scene to check the final shot.
+capture_workspace|Capture the editor window to check the interface. Use review_scene to see a shot with a guide.
 # Editor and playback
 open_view|Switch the editor view and move the playhead.
 set_editor_view|Move around a paused view, show a composition guide or select a Puppet pin. The shot and exported picture stay the same.
@@ -114,6 +114,6 @@ set_preview_volume|Change the listening level on this computer. This affects oth
 set_editor_theme|Change the editor’s light or dark appearance on this computer.
 # Export
 export_captions|Write a separate SRT, WebVTT or LRC file for a scene.
-preview_frame|Render one frame to a PNG file. Specify a scene or a placement for a particular view.
+preview_frame|Save one frame as a PNG. Choose a Scene or placement and an optional guide.
 render_range|Export an inclusive interval from the starting scene, another scene or a placement.
 job_status|Follow a render and check the encoder, progress, attempts and reason for any hardware fallback.

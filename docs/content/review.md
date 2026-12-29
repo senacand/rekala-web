@@ -68,6 +68,18 @@ For a [Set](sets.html), the assistant uses `review_set`. For another angle insid
 
 A few evenly spaced pictures can miss a one-frame flash. Pin the problem or give its exact time. A cut inside a single video file may also need a time because it has no clip boundary on the timeline.
 
+## Check a title against a guide
+
+An assistant can compare frames with the same [canvas guide](views.html#choose-a-canvas-guide) on both versions. For example, if you’re editing a vertical video, pause where the title appears and ask for a preview.
+
+~~~prompt
+Show this frame with the YouTube Shorts guide. If the title runs into the captions or buttons, move it inside the outline. Show both versions side by side and leave the change open for review.
+~~~
+
+::image|shorts-review|Two vertical frames with the YouTube Shorts guide. The bottom of the title crosses the outline on the left. The smaller title on the right fits above the caption area.|On the left, the last letter also reaches the strip reserved for buttons. On the right, the whole title fits inside the outline.
+
+The guide estimates where the app may cover the video. If the title moves, ask to check its entrance and exit too. Your viewer settings and the exported video stay unchanged.
+
 ## Check a lyric against the music
 
 If the music is on a parent timeline, double-click the Scene clip there to keep hearing the music while you edit. Pause near the word you want to check, then ask the assistant to compare the audio with the picture.

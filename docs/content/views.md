@@ -31,13 +31,18 @@ On **2D canvas**, click **Guides** to show or hide the overlay. Click the arrow 
 | Guide | What to look for |
 |---|---|
 | Safe margins | A center mark and two rectangles 5% and 10% in from each edge. |
+| Action safe | A single rectangle 5% in from each edge. Keep important movement inside it. |
 | Rule of thirds | Two horizontal and two vertical lines divide the frame into thirds. Use the intersections to position a subject. |
 | Center lines | Horizontal and vertical lines mark the middle of the frame. |
-| Golden ratio | Vertical guides mark about 38% and 62% of the frame width. |
+| Golden ratio | Lines mark about 38% and 62% of the frame in each direction. |
+| Grid | Eight rows and eight columns help you line up several layers. |
+| Square, Portrait 4:5, Vertical 9:16 or Cinema 2.39:1 | The shaded area shows which parts of the frame a centered crop would remove. |
 | TikTok, Instagram Reels or YouTube Shorts | Check where a vertical video may sit behind the description and buttons. |
 | All platforms | Leave extra room for captions and controls when one edit will go to several services. |
 
 The social guides estimate the areas that an app may cover. On a wider canvas, the tall frame shows a vertical crop. To make a vertical video, [change the scene’s shape](short.html) as well.
+
+You can also [ask an AI assistant to check a title against a guide](review.html#check-a-title-against-a-guide). The assistant can see the guide in its preview while you keep the canvas clear.
 
 ## Why does one view look empty?
 

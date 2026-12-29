@@ -41,6 +41,7 @@ Proposals and overviews tell you which MCP tool to call in `reviewTool`. Pass it
 | What you want to see | What to request |
 | --- | --- |
 | The picture the audience will see | `review_scene` with the Scene ID and a `frame` or list of `frames` |
+| The same shot with caption and button areas marked | `review_scene` with `guide="shorts"`, `"reels"` or `"tiktok"` |
 | The 3D objects in that Scene from another angle | `review_scene` with `view="3d"` |
 | A Set by itself | `review_set` with the Set ID |
 | A lyric or beat against the edit | `review_audio` for the same interval in the parent Scene |
@@ -68,5 +69,34 @@ To reproduce the overhead view above, send these arguments to `review_scene`. Re
 Leave out all four camera parameters to fit the sampled poses. The response includes the angle Rekala Studio used. For a comparison after an edit, pass the previous `reviewId` as `baseline` to the same tool. It reuses the angle and sample times.
 
 If the 3D view looks empty, check which Scene contains the objects. A nested Scene appears in its parent as a flat picture. In the example above, request the 3D view of **Wide** or **Detail** to see the objects.
+
+## Request a guide on a review
+
+`review_scene`, `review_set` and `preview_frame` accept a `guide` argument. The first two return review images. Use `preview_frame` to save a PNG. Request the composed Scene when you need to check how a title fits the final picture.
+
+For example, pass these arguments to `review_scene`. Replace `SCENE_ID` with the Scene’s source ID. The reply shows three frames with the YouTube Shorts guide.
+
+```json
+{
+  "source": "SCENE_ID",
+  "frames": [0, 12, 25],
+  "guide": "shorts"
+}
+```
+
+| Value of `guide` | Overlay |
+| --- | --- |
+| Omitted or `off` on a new review | Clean picture |
+| `current` | The last guide chosen in **2D canvas**, even if it’s hidden |
+| `safe`, `action` | Safe margins or the outer 5% margin alone |
+| `thirds`, `center`, `golden`, `grid` | Composition lines |
+| `square`, `portrait`, `vertical`, `cinema` | A centered crop in 1:1, 4:5, 9:16 or 2.39:1 |
+| `tiktok`, `reels`, `shorts`, `combined` | Estimated caption and control areas for one platform or all three |
+
+`get_context` lists the guide IDs in `reviewGuides`. Read `canvasGuide` for the selected guide and `canvasGuides` for its visibility. A review leaves both settings alone. Video exports stay clean.
+
+The reply identifies the chosen `guide`. When the guide outlines an area, `guidePolygon` gives the corners in clockwise order. Coordinates run from `[0, 0]` at the top left to `[1, 1]` at the bottom right of the source frame. For `safe`, the corners mark the inner 10% margin. For a social guide, check the inset beside the buttons as well as the bottom edge. `guideEstimated` flags approximate layouts.
+
+When comparing against a `baseline` or polling with `reviewId`, omit `guide` to reuse the original overlay. See [a title before and after a framing change](review.html#check-a-title-against-a-guide).
 
 ::links|collaboration|assistant|review

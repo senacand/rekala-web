@@ -51,6 +51,20 @@ Rekala Studio runs lower **Effect order** numbers first. Expand **Target & order
 
 For example, try **Color grade** at `1` and **Soft glow** at `2`. Brightening the shot can make more areas glow. Swap the numbers and the color adjustment changes the glow itself. Compare at the same time in the shot.
 
+## Add motion blur
+
+**Motion blur** softens moving details along their direction of travel. To blur a moving title while keeping the video behind it sharp, drag **Effects → Motion → Motion blur** onto the title. To include movement within the shot, apply it to the camera. Choose **Scene Output** to include the overlays too.
+
+Select the effect on the timeline and pause on a frame with movement.
+
+- **Shutter angle** sets the length of the trail. Start at `180°`. Lower it if the subject loses too much detail.
+- **Samples** controls how many points Rekala Studio blends along the trail. Increase it if the trail looks like a row of separate copies. Higher values take longer to render.
+- **Mix** blends the blurred picture with the original. Lower it to keep edges clearer.
+
+On an animated title, the blur follows the layer’s movement. On recorded video, Rekala Studio estimates motion by comparing frames. Check the result around fast cuts and lower **Mix** if you see streaks.
+
+[Compare motion blur with the original frame](catalogue.html#fx-motionBlur)
+
 ## Put rain on the lens
 
 Apply **Rain on glass** to a camera for droplets that stay on the lens as the camera moves. Each drop distorts the picture behind it. Set **Runoff** to `0` for stationary drops or raise it to make some streak downward. **Fogged glass** softens the picture between them.
@@ -66,7 +80,7 @@ For exposure, color wheels, curves and imported LUTs, see [Color correction and 
 | To change… | Try |
 | --- | --- |
 | Color or contrast | Color grade, Vignette, Monochrome, Posterize |
-| Focus or motion | Soft focus, Lens distortion, Zoom blur, Directional blur |
+| Focus or motion | Motion blur, Soft focus, Lens distortion, Zoom blur, Directional blur |
 | Highlights | Soft glow, Light streaks, Light rays |
 | Texture | Film grain, RGB split, Scan lines, Halftone |
 | The edges or layout of the picture | Fade to color, Mosaic, Letterbox, Mirror |

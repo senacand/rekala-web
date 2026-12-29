@@ -4,6 +4,12 @@ A **clip** is the part of a recording or scene you’ve placed on the timeline. 
 
 Click a clip or its waveform to select it. The playhead stays where you left it. To move to another frame, click the ruler above the clips or an empty part of a track.
 
+## Snap the playhead to a cut or marker
+
+Turn on the magnet above the timeline or press `key:N` to switch snapping on or off. Drag the playhead along the ruler. As it approaches a marker, a beat or the edge of a clip, it snaps into place.
+
+Hold `key:Alt` while dragging to stop between snap points. Release it to snap again.
+
 ## Source time and timeline position
 
 A clip has a position in your edit and a starting point in its source. You can change either without altering the original recording.
@@ -73,7 +79,7 @@ For a sequence of shots that play one after another, **Timeline → Close gaps b
 - **Roll** moves the cut between two adjacent clips. Hold `key:Shift` and drag the edge where they meet. One clip grows by the same amount the other shrinks. Their combined duration stays the same.
 - **Slip** changes which part of a recording plays. Hold `key:Alt` and drag the middle of a clip. Both edges stay in place.
 
-Both edits need unused footage on the side you want to reveal. If an edge keeps jumping to a nearby cut, hold `key:Alt` as you drag **the edge** to ignore snapping. `key:N` switches snapping on or off.
+Both edits need unused footage on the side you want to reveal. To trim past a nearby cut, hold `key:Alt` as you drag **the edge** to ignore snapping.
 
 ## Navigate the timeline
 

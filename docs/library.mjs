@@ -3,7 +3,7 @@ import {esc,icon} from './figures.mjs'
 import * as copy from './descriptions.mjs'
 const data=name=>JSON.parse(readFileSync(new URL('data/'+name+'.json',import.meta.url),'utf8'))
 const fx=data('effects'), joins=data('cuts'), packs=data('packs'), controlData=data('controls')
-const targets=new Map([...'stroke shadow pack_foldedNote pack_orbitType pack_chalk pack_message pack_laminate'.split(' ').map(id=>[id,'Text layer']),['pack_cyanPrint','Camera']])
+const targets=new Map([...'stroke shadow pack_foldedNote pack_orbitType pack_chalk pack_message pack_laminate'.split(' ').map(id=>[id,'Text layer']),['pack_cyanPrint','Camera'],['motionBlur','Image layer']])
 const ref=(id,title)=>`<a class="permalink" href="#${id}" aria-label="Link to ${esc(title)}">${icon('link',15)} Link</a>`
 const preset=p=>{
  if(p.kind==='toggle')return p.value?'On':'Off'

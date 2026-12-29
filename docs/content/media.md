@@ -5,11 +5,11 @@ You’ll shorten a recording and add a second shot. Use a video from your comput
 ## Put the first clip on the timeline
 
 1. Choose **File → New project**. Enter a name, check the folder and click **Create project**.
-2. In **Assets** at the upper left, click **Import** and choose a video. Wait for the file to appear in the list.
-3. Select the file in **Assets**. On the right, click **Start with video**.
+2. In **Assets** at the upper left, click **Import** and choose a video. Rekala Studio copies it into the project folder.
+3. As soon as the video appears in **Assets**, select it and click **Start with video** on the right.
 4. Select **2D canvas** above the picture. Press `key:Space` to play, then press it again to pause.
 
-You should see **Main scene** above the timeline and a bar labeled with the video’s name. Rekala Studio created the scene for you. You can edit the entire video here.
+You should see **Main scene** above the timeline and a bar labeled with the video’s name. Rekala Studio created the scene for you. You can start editing while Rekala Studio draws the audio waveform.
 
 > **I can see the file but the timeline is empty.** Importing puts the file in **Assets**. Double-click it there to use it in the edit. If you already have a scene, choose where the clip should start using the options below.
 

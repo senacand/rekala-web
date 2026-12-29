@@ -229,7 +229,7 @@ const checkMedia = name => check(fs.statSync('dist/gallery/'+name,{throwIfNoEntr
 const inventory = name=>JSON.parse(fs.readFileSync('data/'+name+'.json','utf8'))
 let keyStops=0
 for(const [list,chapter,prefix,total] of [
-  ['effects','catalogue','fx-',140],['cuts','joins','join-',70],['packs','packs','item-',74],
+  ['effects','catalogue','fx-',141],['cuts','joins','join-',70],['packs','packs','item-',74],
   ['motion','motion','move-',32],['actions','mcp-tools','tool-',109]
 ]){
   const rows=inventory(list), file=chapter+'.html'
