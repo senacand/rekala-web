@@ -14,6 +14,8 @@ Each property has its own timeline row. For example, animating **Position X** mo
 
 ## How the picture moves between keys
 
+New motion keys use **Linear**. The value changes at a steady rate between the two keys. To slow down at each end, select the first key, choose **Timeline → Keyframe easing**, pick **Smooth** and click **Apply**. A preset can supply its own curve. Switches such as **Visible** use **Hold**.
+
 In this example, the ball starts on the left at tick 0 and reaches the right at tick 60. Drag the time slider to tick 15 and compare the three curves.
 
 ::curveDemo

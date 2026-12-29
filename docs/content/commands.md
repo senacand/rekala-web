@@ -15,6 +15,8 @@ Press `key:↑` or `key:↓` to highlight a result and `key:Enter` to open it. I
 | **New project** · **Open project** · **Save** | Create a [project folder](projects.html), open an existing project or write your changes to disk. |
 | **Close project** | Return to the start screen. If there are unsaved changes, you can save them, discard them or cancel. |
 | **Import media** | Add footage, sounds, images, fonts or models to the project’s asset library. See [supported formats](files.html). |
+| **Media issues** | [Locate missing files and review replacements](projects.html#missing-or-changed-files). |
+| **Collect linked videos** | [Copy external videos](files.html#move-a-project-to-another-computer) into the project before moving it. |
 | **Import scenes** | Bring in editable scenes from a [`.rekalascene` file](scene-format.html). |
 | **Import package…** | Bring [Scenes, Sets and media](packages.html) into this project. |
 | **Export package…** | Collect selected items and their dependencies for another project. |

@@ -6,6 +6,7 @@ Preferences apply across projects on this computer. Open **File → Preferences*
 
 | Setting | Choices | When to change it |
 |---|---|---|
+| **New video imports** | Link original, Copy to project | **Link original** uses the video where it is. **Copy to project** stores a separate copy in the project folder. This affects future imports. To copy existing videos, [collect them](files.html#move-a-project-to-another-computer). |
 | **Preview decoding** | Automatic, CPU | Automatic uses hardware decoding for supported video and falls back to the CPU. Try CPU if one video shows damaged or missing frames during playback. |
 | **H.264 export** | Automatic, CPU | Automatic checks whether the hardware encoder can write the requested size and rate. Choose CPU to use software encoding by default. You can also change this for a single export. |
 | **Number drags** | Wrap cursor, Stop at edge | Wrap continues a long drag at the opposite window edge. Stop at edge keeps the pointer on the same side. Hold `key:Shift` while dragging for smaller changes. |

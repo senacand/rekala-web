@@ -25,7 +25,7 @@ Before submitting a change, check the project identity, pending work and revisio
 | Field | How to use it |
 | --- | --- |
 | `format` | Set the output width, height and frame rate. The timeline still counts 60 ticks per second. |
-| `assets` | Give each project-relative media file a short name. Refer to it with `@name`. |
+| `assets` | Give each project-relative file a short name and use `@name`. Files inside the project stay in place. For a video outside the project, use its existing library ID from `list_assets`. |
 | `scenes` | Define shots and their layers. The first Scene in a blank project becomes the main timeline. |
 | `sets` | Define reusable 3D objects, lights and animation. You can create a Set before you make a Scene. |
 | `layers` | List the objects inside a Scene or Set. Use `new` for a new layer or `id` for an existing one. |

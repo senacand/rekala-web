@@ -1,6 +1,6 @@
 # Projects and assets
 
-Each project has its own folder. It holds your edit, the files you import and the settings for your video. When you move or back up a project, copy the whole folder.
+The project folder holds your edit, settings and any files you’ve copied into it. Videos can stay in their original folders. Before you move the project or make a backup, [collect the linked videos](files.html#move-a-project-to-another-computer).
 
 ## Project, scene or asset?
 
@@ -42,9 +42,37 @@ The [project format](project-options.html) sets the default picture size and exp
 
 ## Importing a file and using it
 
-**Import** adds the file to the library. Rekala Studio copies files from outside the project into its asset folders. To put an imported file into a scene, select it in the library and use the placement controls or double-click it.
+Choose **Assets → Import** to add a file to the library. To use it in a Scene, double-click it or drag it onto the timeline. A single asset can appear in several clips. Each clip has its own timing and effects.
 
-Changes to an external file don’t automatically update the project copy. To refresh a file, select its entry, check which file Rekala Studio uses and choose **Reload** after editing that copy. Other layers that use that asset can change too.
+### Where videos are stored
+
+By default, Rekala Studio **links** a video. You can start editing without waiting for a second copy. Keep the original in place and the drive connected while you work.
+
+| What you want | What to do |
+| --- | --- |
+| Keep using the originals | Leave **File → Preferences → New video imports** set to **Link original**. |
+| Keep a copy of each new video | Choose **Copy to project** in the same setting. Existing assets keep their current locations. |
+| Copy a video you already linked | Select the video in **Assets** and choose **Collect** in the Inspector. |
+| Move the whole project | Choose **File → Collect linked videos**, wait for it to finish and save. Then copy the entire project folder. |
+
+A video already inside the project folder moves with it. External links depend on the local user account and project location. Images, audio files, models and Python scripts imported through **Assets** use project copies.
+
+### Missing or changed files
+
+When you open a project, **Media issues** lists files that Rekala Studio can’t find or that have changed on disk. You can choose **Keep editing**. The amber count at the top of the window brings you back to the list. You can also open it from **File → Media issues**. If a file goes missing while you work, the count updates without interrupting your edit.
+
+1. Reconnect any missing drives. Search by name or path to tell files with the same name apart. Hover over a shortened path to see it in full.
+2. If you moved several files together, choose **Find in folder**. Select the folder that contains the originals. Rekala Studio checks files directly in that folder and leaves uncertain matches on the list.
+3. Click **Locate** beside an unresolved file to pick the original or a replacement. Choose **Review** for a video that changed at its current path.
+4. Check the file details and how many clips will change. Choose **Use replacement** or **Cancel**. Continue with the rest of the list, then save the project.
+
+### Replace a file across the project
+
+Right-click an asset in the library and choose **Relink or replace video** or **Relink or replace file**. Select another file of the same type. Replacing an asset keeps the timing, effects and keyframes of every clip that uses it.
+
+Check the end of each clip after a replacement. A shorter video holds on its last frame. If a clip uses an audio track the new video lacks, that clip goes silent. **Undo** can restore a reference to the previous file. It can’t recover an original you overwrote on disk.
+
+For a changed Python file, **Reload** reads its controls. [Review the code](scripts.html) before you let it run.
 
 The **Scenes** tab lists the project’s Scenes. **Sets** lists reusable 3D environments. The **Scripts** tab holds imported Python files and Rekala Looks. For other media, start in **Assets**.
 

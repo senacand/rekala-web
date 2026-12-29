@@ -27,6 +27,7 @@ Rekala Studio includes linked Scenes and Sets, even when they’re nested. For e
 
 ### Check before sharing
 
+- **Linked videos.** A package includes a copy of each linked video it needs. [Locate missing files](projects.html#missing-or-changed-files) before packaging. Check that you can share the original recordings.
 - **Clips.** Even a trimmed clip can include the entire recording. A nested Scene includes its full timeline too. Check the source files for anything private.
 - **Fonts.** An imported font can travel with your titles. A typeface installed on your computer stays there. If you have permission to share the file, import it and use it on the text before exporting.
 - **Scripts.** Rekala Studio includes scripts attached to the selection. If a script looks up extra images or data by name, check what it needs and include those assets yourself. You may need to update the script’s paths in the other project.

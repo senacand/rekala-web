@@ -5,7 +5,7 @@ You’ll shorten a recording and add a second shot. Use a video from your comput
 ## Put the first clip on the timeline
 
 1. Choose **File → New project**. Enter a name, check the folder and click **Create project**.
-2. In **Assets** at the upper left, click **Import** and choose a video. Rekala Studio copies it into the project folder.
+2. In **Assets** at the upper left, click **Import** and choose a video. By default, Rekala Studio [links to the original](projects.html#where-videos-are-stored). Leave the file where it is while you edit.
 3. As soon as the video appears in **Assets**, select it and click **Start with video** on the right.
 4. Select **2D canvas** above the picture. Press `key:Space` to play, then press it again to pause.
 
@@ -26,7 +26,11 @@ The original file is unchanged. To recover the opening, move the clip to the rig
 
 ## Add a second shot
 
-Import another video, or select the first one in **Assets** to use it again. You have two choices in the panel on the right.
+Import another video, or select the first one in **Assets** to use it again. Drag the video from **Assets** to the time you want. The shaded bar shows its full length. Release to place it on a new layer. Existing clips stay where they are.
+
+Turn on the magnet to line up either end with the playhead, another clip or a marker. Hold `key:Alt` while dragging to ignore snapping.
+
+The Inspector also offers two shortcuts.
 
 - **Append** starts the new clip where the last video or scene clip ends. Use this for two shots that play one after the other.
 - **At playhead** starts the new clip at the orange line. Use it to show a second shot while the first clip keeps playing underneath.

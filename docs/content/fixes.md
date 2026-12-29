@@ -12,6 +12,10 @@ Start with the symptom you see. If Rekala Studio shows an error, save your work 
 
 If the layer itself is missing from the timeline, [clear the search and filters](layers.html#find-a-missing-row). If the layer uses Python, check [whether the script is enabled](scripts.html#review-code-before-running-it).
 
+## A file is missing or changed
+
+Click the amber **Media issues** count or choose **File → Media issues**. If a drive is disconnected, reconnect it. If you moved files, choose **Find in folder** to match several at once or **Locate** to choose one. [Review a different file](projects.html#missing-or-changed-files) before using it across all clips.
+
 ## Video or audio will not open
 
 Try importing a short file from a folder on your computer. Wait for the import to finish.

@@ -1,6 +1,6 @@
 # Files and formats
 
-Rekala Studio keeps imported files and editable scenes together in a project folder. Use **File → Open project** to return to an edit, **Assets → Import** to add media, or **File → Import package…** to bring in a Scene or Set together with its media.
+Rekala Studio stores your edit in a project folder. [Linked videos](projects.html#where-videos-are-stored) stay in their original locations. Use **File → Open project** to return to an edit, **Assets → Import** to add media, or **File → Import package…** to bring in a Scene or Set together with its media.
 
 ## Which file should I open?
 
@@ -34,10 +34,11 @@ An extension tells Rekala Studio which files to try. Two MP4 files can use diffe
 
 ## Move a project to another computer
 
-1. Save the project and close it.
-2. Copy the whole project folder. Include your original shader, script and model files if you plan to edit them on the new computer.
-3. On the other computer, choose **File → Open project** and select the copied folder.
-4. Play a section that uses video, audio and any custom materials. Keep the original folder until you’ve checked the copy.
+1. Choose **File → Collect linked videos**. If the project has no external videos, skip this step. For a missing file, [locate it first](projects.html#missing-or-changed-files).
+2. Wait for copying to finish. Save the project and close it.
+3. Copy the whole project folder, including its **Assets** folder and any other folders containing media.
+4. On the other computer, choose **File → Open project** and select the copied folder.
+5. Play a section that uses video, audio and any custom materials. Keep the original folder until you’ve checked the copy.
 
 If you work with an AI assistant, [copy the connection settings again](assistant.html#connect-your-ai-app) so it uses the new paths.
 

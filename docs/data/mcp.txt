@@ -24,10 +24,10 @@ export_package|List the dependencies of selected Scenes, Sets or assets. Write a
 import_package|Inspect a project-relative .rekalapackage or import all or part of it as one undoable change.
 package_status|Check progress with the latest ticket and get the export path or imported IDs when the transfer finishes.
 cancel_package|Stop the current package transfer before it completes.
-list_assets|Find library files and their uses. Check a script’s approval or a model’s joint and shape counts.
-import_asset|Add a file from the project folder to the library. Large files can finish importing in the background.
+list_assets|Find assets, media status, video storage and usage. Check Python approval or a model’s joint and shape counts.
+import_asset|Add a file from the project folder. Import a video in place or copy it. Check the ticket for background progress.
 cancel_import|Stop a pending media import with the ticket returned by the importer.
-edit_asset|Place a library asset or manage an existing entry. Choose where an image or video belongs.
+edit_asset|Place or reload an asset, locate missing files, review a replacement or collect linked videos.
 import_composition|Import a .rekalascene file as editable scenes and layers.
 import_captions|Turn an SRT, WebVTT or LRC file into timed text layers.
 list_captions|Find timed lines by their words or their place in a scene.
