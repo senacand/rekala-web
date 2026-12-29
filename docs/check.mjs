@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 const load = file => fs.readFileSync(path.join('dist',file),'utf8')
 const anchors = new Map(), refs = new Set(), problems = []
 // Check public copy, including search snippets, without changing file paths or old anchors.
-const shortName=/(?<!\bRekala[ -])(?<!\bVisual )(?<!\bAndroid )\bStudio\b|\bRekala Rekala Studio\b/
+const shortName=/(?<!\bRekala[ -])(?<!\bVisual )(?<!\bAndroid )(?<!\bapp\.rekala\.)\bStudio\b|\bRekala Rekala Studio\b/
 const chapters = pages.map(p=>p.id+'.html')
 const check = (ok,msg) => {if(!ok) problems.push(msg)}
 assert.equal(new Set(chapters).size,chapters.length,'Duplicate chapter in book.mjs')

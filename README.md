@@ -1,8 +1,8 @@
 # Rekala Studio website
 
-[Website](https://www.rekala.app/) · [Documentation](https://www.rekala.app/docs/) · [Editor source](https://github.com/senacand/rekala-studio) · [Windows releases](https://github.com/senacand/rekala-studio/releases)
+[Website](https://www.rekala.app/) · [Documentation](https://www.rekala.app/docs/) · [Editor source](https://github.com/senacand/rekala-studio) · [Windows and Linux releases](https://github.com/senacand/rekala-studio/releases)
 
-This repository contains the Rekala Studio homepage, editor recordings, documentation, code examples and sample projects. The [editor repository](https://github.com/senacand/rekala-studio) builds the Windows application and hosts its releases.
+This repository contains the Rekala Studio homepage, editor recordings, documentation, code examples and sample projects. The [editor repository](https://github.com/senacand/rekala-studio) builds the Windows and Linux packages and hosts their releases.
 
 ## Run locally
 
@@ -28,9 +28,9 @@ Open [127.0.0.1:4179](http://127.0.0.1:4179/). Set the `PORT` environment variab
 
 The docs generator also builds a standalone manual under `docs/dist/`. The website build adds home and download links to a copy of that manual. Both output folders are generated.
 
-## How Windows downloads update
+## How downloads update
 
-Publish a stable [editor release](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) with the tag format `vMAJOR.MINOR.PATCH`. Make it the latest release on GitHub. The [editor workflow](https://github.com/senacand/rekala-studio/actions/workflows/website.yml) verifies the installer, portable ZIP, FFmpeg source and checksum manifest. It updates the versions and manifest digest in [site.json](site.json) on `master`. That push starts [Check and publish the website](https://github.com/senacand/rekala-web/actions/workflows/pages.yml). Drafts, prereleases and duplicate notifications leave the site alone.
+Publish a stable [editor release](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) with the tag format `vMAJOR.MINOR.PATCH`. Make it the latest release on GitHub. The [editor workflow](https://github.com/senacand/rekala-studio/actions/workflows/website.yml) verifies the installer, portable ZIP, FFmpeg source and checksum manifest. It updates the versions and manifest digest in [site.json](site.json) on `master`. That push starts [Check and publish the website](https://github.com/senacand/rekala-web/actions/workflows/pages.yml). The Linux installation instructions link to the same verified release for the AppImage, Flatpak and native Arch package. Drafts, prereleases and duplicate notifications leave the site alone.
 
 Pages checks the downloads again and tests the links before publishing. The homepage and installation page also check GitHub for newer stable downloads in the browser. The links in the published HTML work even when JavaScript is off or the GitHub API is unavailable. Visitors need no account.
 

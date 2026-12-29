@@ -154,7 +154,7 @@ const release = releaseFiles(current, ffmpeg)
 assert.ok(compare(current, config.version) >= 0)
 for (const [name, expected] of [
   ['index.html', { installer: 2, notes: 2, checksums: 1, source: 1 }],
-  ['docs/installation.html', { installer: 1, checksums: 1, notes: 1 }],
+  ['docs/installation.html', { installer: 1, checksums: 1, notes: 2 }],
 ]) {
   const page = body(name)
   assert.ok(!page.includes('{{') && !page.includes('Unsigned preview'))
@@ -184,6 +184,8 @@ assert.match(html, /data-kind="text"/)
 assert.match(html, /id="type-title"/)
 assert.doesNotMatch(body('app.js'), /Postcard\.zip|editor-timeline/)
 link('index.html', 'docs/canvas.html#try-a-style')
+link('index.html', 'docs/installation.html#linux')
+assert.match(body('docs/installation.html'), /AppImage[\s\S]+Flatpak[\s\S]+Omarchy/)
 for (const sample of ['Weekend', 'Road-Trip']) link('index.html', 'samples/' + sample + '.zip')
 const credits = body('licenses/Media-credits.txt')
 assert.match(credits, /Overcast.*Kevin MacLeod/)

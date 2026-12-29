@@ -1,6 +1,6 @@
 # Downloads
 
-Download practice scenes, editable source files and optional tools for Rekala Studio. You’ll need the [Windows application](installation.html) to open a scene. Rekala Studio includes a sample animation you can open with **Help → Add Daybreak example**.
+Download practice scenes, editable source files and optional tools for Rekala Studio. To open a scene, [install Rekala Studio](installation.html) on Windows or Linux. Rekala Studio includes a sample animation you can open with **Help → Add Daybreak example**.
 
 If you opened this documentation from an extracted ZIP, you already have all the examples. Click a file below to see its location. Use **Copy file path** to paste the location into an import window.
 

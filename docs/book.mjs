@@ -4,7 +4,7 @@ export const books = [
   { id:'manual', name:'Manual', icon:'book-open', sections:[
     ['The editor','panels-top-left',[
       ["manual","Introduction","What you can make in Rekala Studio and how the editor fits together."],
-      ["installation","Installation and first launch","What comes with the Windows app, where to put your files and how to open a project."],
+      ["installation","Installation and first launch","Install Rekala Studio on Windows or Linux and open a project."],
       ["workspace","Workspace","The library, timeline, Inspector and viewer.","inspector library workspace interface panels views zoom theme controls selection"],
       ["inspector","Inspector and properties","Read a setting, enter a value, choose a color or reset an animation."],
       ["views","2D canvas and 3D scene","What each view shows and which changes appear in the video."],
@@ -256,6 +256,7 @@ export const aliases = {
   'sound#fade-or-crossfade': ['audio transition','audio fade','audio fades','fade audio','fade in audio','fade out audio','fade music','crossfade audio'],
   'beat#make-a-logo-pulse': ['audio reactive','react to music','make title pulse','pulse logo','make logo pulse'],
   'canvas#add-a-title': ['multiline','line breaks','new line','Ctrl + Enter','add text','add title','line break'],
+  'installation#linux': ['Linux downloads','Linux','AppImage','Flatpak','Arch Linux','Omarchy','Ubuntu','pacman'],
   'canvas#choose-a-font': ['font family','installed fonts','device fonts','typeface','TTF','OTF','missing letters','font','Japanese lyrics'],
   'canvas#import-subtitles': ['subtitles','SRT','captions'],
   looks: ['use rekalalook','Newsprint'],

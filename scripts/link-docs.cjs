@@ -36,13 +36,17 @@ function linkDocs(root, topics) {
         'If you’re updating from a ZIP file, extract it into a separate application folder.',
         'To update Rekala Studio, close the app and run the new installer.',
       )
+      html = html.replace(
+        'href="https://github.com/senacand/rekala-studio/releases/latest"',
+        'href="{{notes}}" data-release="notes"',
+      )
       html = html.replace('</head>', '<script src="../release.js" defer></script>\n</head>')
       if (!html.includes('data-release="checksums"')) throw Error('Missing installer instructions')
     }
     if (name === 'downloads.html') {
       html = html.replace(
         '<p>Download practice scenes,',
-        '<p><a href="../index.html#download">Download Rekala Studio for Windows</a> or try the <a href="../samples/Mixtape.zip" download>editable cassette demo</a>. Extract the demo ZIP, then choose <strong>File → Open project</strong> and select the <strong>Mixtape</strong> folder.</p>\n<p>For agents and automation, the <a href="../samples/Mixtape-Plan.zip" download>cassette demo plan</a> includes the JSON scene descriptions, the original model, the soundtrack and instructions for previewing the plan in a new project.</p>\n<p>Download practice scenes,',
+        '<p><a href="installation.html">Install Rekala Studio on Windows or Linux</a> or try the <a href="../samples/Mixtape.zip" download>editable cassette demo</a>. Extract the demo ZIP, then choose <strong>File → Open project</strong> and select the <strong>Mixtape</strong> folder.</p>\n<p>For agents and automation, the <a href="../samples/Mixtape-Plan.zip" download>cassette demo plan</a> includes the JSON scene descriptions, the original model, the soundtrack and instructions for previewing the plan in a new project.</p>\n<p>Download practice scenes,',
       )
     }
     const topic = topics[path.basename(name, '.html')]

@@ -1,8 +1,10 @@
 # Installation and first launch
 
-Rekala Studio runs on 64-bit Windows and renders with Direct3D 12 or Vulkan. The Windows build includes its own Python runtime and media tools. You can edit, animate and export without installing Python, opening Unity or connecting an AI assistant.
+Rekala Studio runs on 64-bit Windows and Linux PCs. It includes Python, FFmpeg and FFprobe. You can start editing without installing extra media tools, opening Unity or connecting an AI assistant.
 
 ## Opening the Windows app
+
+The Windows app uses Direct3D 12 or Vulkan.
 
 Run the Windows installer, then open **Rekala Studio** from the Start menu.
 
@@ -10,11 +12,48 @@ If you received the app as a ZIP file, choose **Extract All** in File Explorer. 
 
 The [Downloads](downloads.html) page in this documentation contains practice files and tools for creators. The Windows application is a separate download.
 
+## Linux
+
+Open the [latest release on GitHub](https://github.com/senacand/rekala-studio/releases/latest) and choose **one** package under **Assets**. All three use Vulkan and require an x86-64 processor.
+
+Download `SHA256SUMS-Linux.txt` to the same folder as your package. Open a terminal there and run `sha256sum --ignore-missing -c SHA256SUMS-Linux.txt`. Check that your package is listed with `OK` before you open it.
+
+Choose the instructions for your package below. The commands assume you have only one version of that package in the folder.
+
+### AppImage
+
+Choose the `.AppImage` file to run Rekala Studio without installing it. It works on Ubuntu 24.04 and similar systems with glibc 2.39 or later. Allow the file to run as a program in its properties and double-click it, or run these commands.
+
+```sh
+chmod +x ./Rekala-Studio-*-x86_64.AppImage
+./Rekala-Studio-*-x86_64.AppImage
+```
+
+If you use an AppImage with an AI assistant, keep the file in a permanent location. [Connect MCP](assistant.html#connect-your-ai-app) uses that path to start the connection.
+
+### Flatpak
+
+Open the `.flatpak` bundle with your software manager or use the commands below. Flatpak may download a runtime on the first install. Use the file picker in Rekala Studio to give it access to your project and footage.
+
+```sh
+flatpak install --user --bundle ./Rekala-Studio-*-x86_64.flatpak
+flatpak run app.rekala.Studio
+```
+
+### Arch Linux and Omarchy
+
+Download the native `.pkg.tar.zst` package. Install it with pacman, then launch Rekala Studio from the app menu or the terminal.
+
+```sh
+sudo pacman -U ./rekala-studio-bin-*-x86_64.pkg.tar.zst
+rekala-studio
+```
+
 ## What goes where?
 
 | Folder | What belongs there |
 |---|---|
-| Application | **Rekala Studio.exe**, its data folders, **Runtime**, the media tools and the other files that came with the app. |
+| Application | The editor and the tools that come with it. On Windows, keep **Rekala Studio.exe** and its subfolders together. |
 | Project | The folder containing your edit and its assets. Choose a location where you can save changes, outside the application folder. |
 | Documentation | If you have the offline ZIP, extract it and open **index.html**. Keep the other files beside it so search, images and videos work. |
 
@@ -35,6 +74,6 @@ When a project includes Python scripts, Rekala Studio asks which ones to enable.
 
 ## If the application folder is incomplete
 
-If the app won’t start after you moved the executable, open it from the original application folder. If the editor opens but videos won’t load, check for `ffmpeg.exe` and `ffprobe.exe` beside the app. For a missing script runtime, check for `Runtime/python.exe`. If a file is missing, run the installer again or extract a fresh copy of the ZIP.
+On Windows, if the app won’t start after you moved the executable, open it from the original application folder. If the editor opens but videos won’t load, check for `ffmpeg.exe` and `ffprobe.exe` beside the app. For a missing script runtime, check for `Runtime/python.exe`. If a file is missing, run the installer again or extract a fresh copy of the ZIP.
 
 ::links|projects|workspace|fixes

@@ -1,6 +1,6 @@
 # Introduction to Rekala Studio
 
-Rekala Studio is a video editor for Windows. You can edit existing footage or create a video from 2D layers, 3D objects and sound.
+Rekala Studio is a video editor for Windows and Linux. You can edit existing footage or create a video from 2D layers, 3D objects and sound.
 
 You can edit by hand or connect an [AI assistant](collaboration.html). The assistant can make changes to your project, and you can adjust those changes in the editor.
 

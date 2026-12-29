@@ -104,7 +104,7 @@ async function run() {
         }
         for (const [key, count] of Object.entries(
           path
-            ? { installer: 1, checksums: 1, notes: 1 }
+            ? { installer: 1, checksums: 1, notes: 2 }
             : { installer: 2, checksums: 1, notes: 2, source: 1 },
         )) {
           const links = page.locator('a[data-release="' + key + '"]')
