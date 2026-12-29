@@ -24,6 +24,17 @@ Search by command or by a word such as *crop*, *mix* or *draft*. Enter *read onl
 
 ::mcp
 
+## Review missing or changed media
+
+`list_assets` shows whether each file is available (`ready`), missing (`offline`) or different from the version used in the edit (`changed`). If the original is outside the project, use [Media issues](projects.html#missing-or-changed-files) to locate it. Assistants can select files inside the project folder.
+
+1. The assistant starts a search with `edit_asset` and the `find_missing` action, or selects a single file with `relink`. It can also use `review_video` to inspect a video that changed at the same path.
+2. The returned `group` identifies the job. Check that `get_context` returns the same `importTicket` before acting on its results.
+3. When `importState` is `confirm`, the assistant can show you what will change. The `replacement` field compares the two files, counts affected clips and warns how many could lose audio. Only confirm a different file after reviewing it. You can cancel with `cancel_import`.
+4. When the job finishes, `importResults` lists the matched asset IDs. Brief responses include up to eight. For a larger `importResultCount`, request `get_context(mode="full")`. Check `importUnmatched` for files that still need attention.
+
+Replacing a Python script leaves the new code disabled until you approve it in the editor.
+
 ## Time in MCP requests
 
 Many commands use `frame` for an editing tick. The first tick is 0. One second is 60 ticks even if the export is 24 fps. A source scene uses its own clock. A placement path identifies one copy at a particular time in a parent edit. See [Parent time and source time](timing.html#parent-time-and-source-time).
