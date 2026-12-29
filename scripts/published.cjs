@@ -1,5 +1,7 @@
 const { createHash } = require('node:crypto')
-const { parse, api, compare } = require('../src/release.js')
+const { readFileSync } = require('node:fs')
+const path = require('node:path')
+const { parse } = require('../src/release.js')
 
 function verifyManifest(release, bytes) {
   if (
@@ -18,31 +20,23 @@ function verifyManifest(release, bytes) {
   }
 }
 
-async function resolveStable(floor, request = fetch) {
-  const headers = { Accept: 'application/vnd.github+json' }
-  if (process.env.GH_TOKEN) headers.Authorization = 'Bearer ' + process.env.GH_TOKEN
-  const response = await request(api, { headers, signal: AbortSignal.timeout(20000), redirect: 'error' })
-  if (!response.ok) throw Error('Could not read latest stable release (HTTP ' + response.status + ')')
-  const release = parse(await response.json())
-  if (compare(release.version, floor.version) < 0) throw Error('Refusing to downgrade the downloads')
-  if (release.version === floor.version && release.ffmpeg !== floor.ffmpeg) {
-    throw Error('The pinned FFmpeg source changed under the same version')
+async function resolveStable(request) {
+  const bytes = readFileSync(path.join(__dirname, '../src/updates/v1/stable.json'))
+  if (bytes.length > 16384) throw Error('Oversized update feed')
+  const release = await parse(JSON.parse(bytes))
+  // Only the Pages build checks the public file. No GitHub API or token.
+  if (request) {
+    const response = await request(release.links.checksums, { signal: AbortSignal.timeout(20000) })
+    if (!response.ok || !response.body) throw Error('Could not fetch public checksums')
+    let length = 0
+    const parts = []
+    for await (const chunk of response.body) {
+      length += chunk.length
+      if (length > 4096) throw Error('Unexpected checksum file size')
+      parts.push(chunk)
+    }
+    verifyManifest(release, Buffer.concat(parts))
   }
-
-  if (
-    release.version === floor.version &&
-    floor.manifestSha256 &&
-    release.hashes[release.names.checksums] !== floor.manifestSha256
-  ) {
-    throw Error('The pinned release manifest changed under the same version')
-  }
-
-  // Validate the anonymous link visitors will use. Never send a token to an asset host.
-  const manifest = await request(release.links.checksums, { signal: AbortSignal.timeout(20000) })
-  if (!manifest.ok || Number(manifest.headers.get('content-length')) > 4096) {
-    throw Error('Could not fetch public checksums (HTTP ' + manifest.status + ')')
-  }
-  verifyManifest(release, Buffer.from(await manifest.arrayBuffer()))
   return release
 }
 

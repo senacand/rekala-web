@@ -3,25 +3,12 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const { once } = require('node:events')
 const { chromium } = require('playwright-core')
-const { files, api, parse } = require('../src/release.js')
+const { files, feed, readFeed } = require('../src/release.js')
 const { site } = require('../site.json')
 const { checkHeroMotion } = require('./hero-motion.cjs')
 const live = process.argv.includes('--live')
-const demo = files('42.0.1', '9.9.1')
-const sample = {
-  tag_name: 'v' + demo.version,
-  html_url: demo.links.notes,
-  published_at: '2026-12-26T19:00:00Z',
-  draft: false,
-  prerelease: false,
-  assets: Object.entries(demo.names).map(([key, name]) => ({
-    name,
-    state: 'uploaded',
-    size: 100,
-    digest: 'sha256:' + '1'.repeat(64),
-    browser_download_url: demo.links[key],
-  })),
-}
+const manifest = JSON.parse(fs.readFileSync('dist/updates/v1/stable.json'))
+const stale = files('0.0.0', '0.0.0')
 
 async function checkPreview(page, path) {
   const canonical = await page.locator('head link[rel="canonical"]').getAttribute('href')
@@ -54,7 +41,7 @@ async function run() {
       /\/FFmpeg-([0-9.]+)-Windows-x64-Source\.zip/.exec(pinned)[1],
     )
     const errors = []
-    for (const mode of live ? ['online'] : ['no-js', 'rate-limited', 'published']) {
+    for (const mode of live ? ['online'] : ['no-js', 'offline', 'tampered', 'published']) {
       const page = await browser.newPage({
         javaScriptEnabled: mode !== 'no-js',
         viewport: mode === 'published' ? { width: 390, height: 844 } : { width: 1440, height: 920 },
@@ -62,18 +49,22 @@ async function run() {
       })
       page.on('pageerror', (e) => errors.push(e.message))
       page.on('response', (res) => {
+        if (mode === 'offline' && res.url() === feed && res.status() === 503) return
         if (res.status() >= 400 && res.url().startsWith(site)) errors.push(res.status() + ' ' + res.url())
       })
       let calls = 0
       if (!live) {
         await page.route('**/*', async (route) => {
           const url = route.request().url()
-          if (url === api) {
+          if (url === feed) {
             calls++
             return route.fulfill({
-              status: mode === 'published' ? 200 : 429,
+              status: mode === 'offline' ? 503 : 200,
               headers: { 'access-control-allow-origin': '*' },
-              json: sample,
+              json:
+                mode === 'tampered'
+                  ? { ...manifest, release: { ...manifest.release, version: '42.0.1' } }
+                  : manifest,
             })
           }
           if (!url.startsWith(site)) {
@@ -84,14 +75,26 @@ async function run() {
           const response = await route.fetch({
             url: 'http://127.0.0.1:' + server.address().port + '/' + url.slice(site.length),
           })
+          if (mode === 'published' && route.request().resourceType() === 'document') {
+            // Serve a stale copy of the HTML, leaving the signed response intact.
+            let body = await response.text()
+            for (const [name, href] of Object.entries(current.links)) {
+              body = body.replaceAll(href, stale.links[name])
+            }
+            body = body.replaceAll('>v' + current.version + '<', '>v' + stale.version + '<')
+            if (url === site || url.endsWith('/installation.html'))
+              assert.ok(body.includes(stale.links.installer))
+            return route.fulfill({ response, body })
+          }
           return route.fulfill({ response })
         })
       }
       let target = current
-      if (mode === 'published') target = demo
       if (live) {
-        const latest = await page.request.get(api)
-        if (latest.ok()) target = parse(await latest.json())
+        const response = await page.request.get(feed)
+        assert.equal(response.status(), 200)
+        target = await readFeed(new Response(await response.body()))
+        assert.equal(target.version, current.version)
       }
       for (const path of ['', 'docs/installation.html']) {
         const response = await page.goto(site + path)

@@ -30,9 +30,9 @@ The docs generator also builds a standalone manual under `docs/dist/`. The websi
 
 ## How downloads update
 
-Publish a stable [editor release](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) with the tag format `vMAJOR.MINOR.PATCH`. Make it the latest release on GitHub. The [editor workflow](https://github.com/senacand/rekala-studio/actions/workflows/website.yml) verifies the installer, portable ZIP, FFmpeg source and checksum manifest. It updates the versions and manifest digest in [site.json](site.json) on `master`. That push starts [Check and publish the website](https://github.com/senacand/rekala-web/actions/workflows/pages.yml). The Linux installation instructions link to the same verified release for the AppImage, Flatpak and native Arch package. Drafts, prereleases and duplicate notifications leave the site alone.
+Publish a stable [editor release](https://github.com/senacand/rekala-studio/blob/master/docs/releases.md) with the tag format `vMAJOR.MINOR.PATCH`. Make it the latest release on GitHub. The [editor workflow](https://github.com/senacand/rekala-studio/actions/workflows/website.yml) verifies the installer, portable ZIP, FFmpeg source and checksum manifest. It copies the signed [stable feed](src/updates/v1/stable.json) to `master`. That push starts [Check and publish the website](https://github.com/senacand/rekala-web/actions/workflows/pages.yml). The Linux installation instructions link to the same verified release for the AppImage, Flatpak and native Arch package. Drafts, prereleases and duplicate notifications leave the site alone.
 
-Pages checks the downloads again and tests the links before publishing. The homepage and installation page also check GitHub for newer stable downloads in the browser. The links in the published HTML work even when JavaScript is off or the GitHub API is unavailable. Visitors need no account.
+The site build verifies the Ed25519 signature and checks the public checksum file against the feed before generating download links. Visitors can still download the installer if JavaScript is disabled. A browser with an older page can read the same [signed feed](https://www.rekala.app/updates/v1/stable.json) as the Windows app and refresh all the links together. Neither uses the GitHub API. The signing key stays in the editor repository’s protected release environment.
 
 If the editor workflow fails, check that all four files are public and the tag is marked **Latest**. Run **Refresh website downloads** on the editor’s `master` branch with the tag field empty. If the download settings already changed but deployment failed, rerun **Check and publish the website** here. The previous site stays online during a failed build.
 
@@ -45,7 +45,7 @@ The manual and SDK download links stay the same across releases. When an editor 
 A push to `master` tests and publishes the site through GitHub Pages. Pull requests run checks without deploying. Use **Settings → Pages → GitHub Actions** as the publishing source. The workflow uploads only `dist/`.
 
 - `npm test` checks release selection, the docs, downloads, anchors and asset paths.
-- `node scripts/pages-smoke.cjs` checks the public URL, share tags and release links with JavaScript disabled, a rate-limited API and a newer release. Add `--live` to check the published site.
+- `node scripts/pages-smoke.cjs` checks the public URL, share tags and release links with JavaScript disabled, an offline or tampered feed and a stale HTML page. Add `--live` to check the published site.
 - `npm run test:browser` exercises the editor tour, player, presets, examples and responsive layouts.
 - `npm run test:a11y` runs automated accessibility checks. Review reported uncertainties manually.
 

@@ -1,7 +1,7 @@
 // Static handoff audit. No network access or build system required.
 const fs = require('node:fs')
 const path = require('node:path')
-const { files: releaseFiles, compare } = require('../src/release.js')
+const { files: releaseFiles } = require('../src/release.js')
 const config = require('../site.json')
 const assert = require('node:assert/strict')
 const root = path.resolve(__dirname, '../dist')
@@ -151,7 +151,14 @@ for (const [page, prefix, key] of catalog) {
 const current = /data-release-version[^>]*>v([0-9.]+)</.exec(html)?.[1]
 const ffmpeg = /\/FFmpeg-([0-9.]+)-Windows-x64-Source\.zip/.exec(html)?.[1]
 const release = releaseFiles(current, ffmpeg)
-assert.ok(compare(current, config.version) >= 0)
+const manifest = JSON.parse(body('updates/v1/stable.json'))
+assert.equal(manifest.release.version, current)
+assert.equal(manifest.release.ffmpeg, ffmpeg)
+assert.equal(
+  body('updates/v1/stable.json'),
+  fs.readFileSync(path.join(root, '../src/updates/v1/stable.json'), 'utf8'),
+)
+assert.ok(!body('release.js').includes('api.github.com'))
 for (const [name, expected] of [
   ['index.html', { installer: 2, notes: 2, checksums: 1, source: 1 }],
   ['docs/installation.html', { installer: 1, checksums: 1, notes: 2 }],

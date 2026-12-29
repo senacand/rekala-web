@@ -1,12 +1,10 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const { execFileSync } = require('node:child_process')
-const { files } = require('../src/release.js')
 const { resolveStable } = require('./published.cjs')
 const { linkDocs } = require('./link-docs.cjs')
 const { assetLinker } = require('./asset-urls.cjs')
 const { withSocialTags } = require('./social.cjs')
-const config = require('../site.json')
 
 const root = path.resolve(__dirname, '..')
 const output = path.join(root, 'dist')
@@ -42,8 +40,7 @@ function copy(source, target) {
 }
 
 async function build() {
-  const pin = files(config.version, config.ffmpeg)
-  const release = process.argv.includes('--live') ? await resolveStable(config) : pin
+  const release = await resolveStable(process.argv.includes('--live') ? fetch : undefined)
   console.log('Using ' + release.links.notes)
   prepare(path.join(docs, 'dist'))
   run(docs, 'check.mjs')

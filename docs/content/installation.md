@@ -12,6 +12,22 @@ If you received the app as a ZIP file, choose **Extract All** in File Explorer. 
 
 The [Downloads](downloads.html) page in this documentation contains practice files and tools for creators. The Windows application is a separate download.
 
+### Windows updates
+
+Open **Help → Check for updates** to check immediately. If that command is missing, download the latest Windows installer from the top of this page. Close Rekala Studio and run the installer once to upgrade.
+
+In **File → Preferences**, choose how to get updates.
+
+| Windows updates | What happens |
+|---|---|
+| Download | Rekala Studio checks daily while open and downloads the installer in the background. |
+| Notify | Rekala Studio checks daily and lets you choose when to download. |
+| Manual | Rekala Studio checks only when you use the Help menu. |
+
+Choose **Restart and update** when you’re ready. Save any changes and finish active exports first. **Later** leaves the update available in the editor. A portable copy can check for updates and open the ZIP download in your browser. Extract it into a new folder.
+
+Rekala Studio verifies the signature on the release information and checks the installer against the signed SHA-256 checksum before launching it. Windows may still show an unknown publisher warning because the installer itself has no Windows code signature.
+
 ## Linux
 
 Open the [latest release on GitHub](https://github.com/senacand/rekala-studio/releases/latest) and choose **one** package under **Assets**. All three use Vulkan and require an x86-64 processor.

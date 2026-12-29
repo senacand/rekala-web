@@ -1,0 +1,34 @@
+{
+  "release": {
+    "schema": 1,
+    "product": "app.rekala.Studio",
+    "channel": "stable",
+    "version": "0.10.1",
+    "revision": "1521f4b4f203a5f9aae2246ca0f1c8e9a6695d38",
+    "ffmpeg": "8.1.4",
+    "notes": "https://github.com/senacand/rekala-studio/releases/tag/v0.10.1",
+    "windows": {
+      "installer": {
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.1/Rekala-Studio-0.10.1-Windows-x64-Setup.exe",
+        "size": 100374135,
+        "sha256": "0c8f42827de2898be9473995b34c568a0cd2f19a0b59e13a1f7460315719e206"
+      },
+      "portable": {
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.1/Rekala-Studio-0.10.1-Windows-x64-Portable.zip",
+        "size": 127552689,
+        "sha256": "0fd19190984068271a541ec69f8f031cf37cc6ae363b8bbb93ce3b1502cd53f2"
+      },
+      "source": {
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.1/FFmpeg-8.1.4-Windows-x64-Source.zip",
+        "size": 26545956,
+        "sha256": "2c06eb4858718248733ddcb34717b53bca9967a53b20d2a9f603243035f1e3fc"
+      },
+      "checksums": {
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.1/SHA256SUMS.txt",
+        "size": 323,
+        "sha256": "9bd3bed565dbf7067ab0f3212a08557f615966515cab1b0a7e657a90a41755f4"
+      }
+    }
+  },
+  "signature": "K/q5cA/heAKCXbcyAzz2ftlSI+iMU/UAVIzy5ayJvayZYpIRdgKRFbRYA9gwPrDzgRO+J2u1cH/6SvoX01pUDQ=="
+}

@@ -3,7 +3,8 @@
 ;(() => {
   const repo = 'senacand/rekala-studio'
   const base = 'https://github.com/' + repo + '/releases'
-  const api = 'https://api.github.com/repos/' + repo + '/releases/latest'
+  const feed = 'https://www.rekala.app/updates/v1/stable.json'
+  const publicKey = 'hRLue7b3EwyGtpPBftXRxch9J3LgbletA/y/R0YKTU0='
   const semver = /^(?:0|[1-9]\d{0,7})\.(?:0|[1-9]\d{0,7})\.(?:0|[1-9]\d{0,7})$/
 
   function files(version, ffmpeg) {
@@ -38,37 +39,66 @@
     return 0
   }
 
-  function parse(data) {
-    if (
-      data?.draft !== false ||
-      data.prerelease !== false ||
-      !data.published_at ||
-      !Array.isArray(data.assets) ||
-      !data.tag_name?.startsWith('v')
-    ) {
-      throw Error('Expected a published stable release')
+  function decode(value, length) {
+    if (typeof value !== 'string' || value.length > 128) throw Error('Invalid base64 value')
+    const raw = atob(value)
+    if (raw.length !== length || btoa(raw) !== value) throw Error('Invalid update signature')
+    return Uint8Array.from(raw, (c) => c.charCodeAt(0))
+  }
+
+  // v1 signs compact UTF-8 JSON in release field order. Both the build and a
+  // browser with stale HTML verify it before displaying any URLs.
+  async function parse(document) {
+    if (Object.keys(document).sort().join(',') !== 'release,signature') throw Error('Invalid update envelope')
+    const signed = document.release
+    const data = new TextEncoder().encode(JSON.stringify(signed))
+    const key = await crypto.subtle.importKey('raw', decode(publicKey, 32), 'Ed25519', false, ['verify'])
+    if (!(await crypto.subtle.verify('Ed25519', key, decode(document.signature, 64), data))) {
+      throw Error('Invalid update signature')
     }
-    const sources = data.assets.filter((a) => /^FFmpeg-[0-9.]+-Windows-x64-Source\.zip$/.test(a.name))
-    if (sources.length !== 1) throw Error('Missing or ambiguous FFmpeg source')
-    const release = files(data.tag_name.slice(1), sources[0].name.split('-')[1])
-    if (release.links.notes !== data.html_url) throw Error('Unexpected release URL')
+    if (
+      signed.schema !== 1 ||
+      signed.product !== 'app.rekala.Studio' ||
+      signed.channel !== 'stable' ||
+      !/^[a-f0-9]{40}$/.test(signed.revision)
+    )
+      throw Error('Invalid stable release')
+    const release = files(signed.version, signed.ffmpeg)
+    if (signed.notes !== release.links.notes) throw Error('Unexpected release URL')
     const hashes = {}
-    for (const [key, file] of Object.entries(release.names)) {
-      const items = data.assets.filter((a) => a.name === file)
-      const asset = items[0]
+    for (const [id, name] of Object.entries(release.names)) {
+      const file = signed.windows[id]
       if (
-        items.length !== 1 ||
-        asset.state !== 'uploaded' ||
-        !Number.isSafeInteger(asset.size) ||
-        asset.size <= 0 ||
-        !/^sha256:[a-f0-9]{64}$/.test(asset.digest) ||
-        asset.browser_download_url !== release.links[key]
-      ) {
-        throw Error('Missing or invalid release asset ' + file)
-      }
-      hashes[file] = asset.digest.slice(7)
+        file.url !== release.links[id] ||
+        !Number.isSafeInteger(file.size) ||
+        file.size < 1 ||
+        file.size > 2 ** 31 ||
+        !/^[a-f0-9]{64}$/.test(file.sha256)
+      )
+        throw Error('Invalid release asset ' + name)
+      hashes[name] = file.sha256
+      release.links[id] = file.url
     }
     return { ...release, hashes }
+  }
+
+  async function readFeed(response) {
+    if (!response.ok || !response.body) throw Error('Update feed unavailable')
+    const reader = response.body.getReader()
+    const bytes = new Uint8Array(16384)
+    let length = 0
+    try {
+      for (;;) {
+        const chunk = await reader.read()
+        if (chunk.done) break
+        if (length + chunk.value.length > bytes.length) throw Error('Oversized update feed')
+        bytes.set(chunk.value, length)
+        length += chunk.value.length
+      }
+    } finally {
+      reader.releaseLock()
+    }
+    return parse(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, length))))
   }
 
   async function refresh(doc, request) {
@@ -79,14 +109,15 @@
     const pinned = notes.slice(prefix.length)
     if (!semver.test(pinned)) return false
     try {
-      const response = await request(api, {
+      const response = await request(feed, {
+        cache: 'no-cache',
         credentials: 'omit',
         referrerPolicy: 'no-referrer',
         redirect: 'error',
         signal: AbortSignal.timeout(4500),
       })
       if (!response.ok) return false
-      const incoming = parse(await response.json())
+      const incoming = await readFeed(response)
       if (compare(incoming.version, pinned) <= 0) return false
       // Move every label, checksum and download together, only after validation.
       for (const [key, href] of Object.entries(incoming.links)) {
@@ -103,7 +134,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { api, files, parse, compare, refresh }
+    module.exports = { feed, files, parse, compare, refresh, readFeed }
   } else if (location.origin === 'https://www.rekala.app') {
     void refresh(document, fetch)
   }

@@ -37,10 +37,8 @@ jobs:
       - name: Check the offline build on a proposed change
         if: github.event_name == 'pull_request' || github.ref != 'refs/heads/master'
         run: npm run build
-      - name: Verify the latest stable editor release and build Pages
+      - name: Verify the signed release feed and public checksums, then build Pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: npm run build:release
       - name: Test download links and the Pages subpath in Chrome
         env:
