@@ -3,32 +3,32 @@
     "schema": 1,
     "product": "app.rekala.Studio",
     "channel": "stable",
-    "version": "0.10.3",
-    "revision": "c8db53fd6bd3a8c4ff11b7f56e914c33de0b04ff",
+    "version": "0.10.4",
+    "revision": "ed58633cd340fd862d37f1d012cad88a562a8300",
     "ffmpeg": "8.1.4",
-    "notes": "https://github.com/senacand/rekala-studio/releases/tag/v0.10.3",
+    "notes": "https://github.com/senacand/rekala-studio/releases/tag/v0.10.4",
     "windows": {
       "installer": {
-        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.3/Rekala-Studio-0.10.3-Windows-x64-Setup.exe",
-        "size": 101960726,
-        "sha256": "2a7a52c8d8e37bd46349381adbdea820e33a824a0b639dd331bad1640fd94a66"
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.4/Rekala-Studio-0.10.4-Windows-x64-Setup.exe",
+        "size": 102029989,
+        "sha256": "f39ff6e0b6d94728bf962a559d1d90d29f2591db29ffd0a6d3cab04333f0a7a8"
       },
       "portable": {
-        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.3/Rekala-Studio-0.10.3-Windows-x64-Portable.zip",
-        "size": 128098712,
-        "sha256": "98502d70dfd7c370ada31177ed148bbfd9b18587b775958608910d42a6ce562e"
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.4/Rekala-Studio-0.10.4-Windows-x64-Portable.zip",
+        "size": 128187828,
+        "sha256": "dc28250168237f16a736a2b96c4f8d2d5acfe6f787e27865d2d3fcf3f5ce19d8"
       },
       "source": {
-        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.3/FFmpeg-8.1.4-Windows-x64-Source.zip",
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.4/FFmpeg-8.1.4-Windows-x64-Source.zip",
         "size": 26545956,
         "sha256": "2c06eb4858718248733ddcb34717b53bca9967a53b20d2a9f603243035f1e3fc"
       },
       "checksums": {
-        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.3/SHA256SUMS.txt",
+        "url": "https://github.com/senacand/rekala-studio/releases/download/v0.10.4/SHA256SUMS.txt",
         "size": 323,
-        "sha256": "803e0c62b056c2ff33235fc1abcc57b3c31ae7818223f80e8d22930548c142fb"
+        "sha256": "4a33a679a7bca541c782c4afe99bf5d477bb781818cc9dd1c00a03ada2e38df7"
       }
     }
   },
-  "signature": "13Yy+k9PH9jzIEauHYksJzRlKEaErYxzO2LlehhP/MBwlYC/p5X3mNvsgYL3gKAlUGB8BZ+8szmZjEfTh5b0CA=="
+  "signature": "P4xGKQC+ncQbE95OyC5C4vPuO/41VgHtxOT5qBZEiLBelTQuMqbOD/cBLkmQoAHIbluIpoxeQlK8x47d+L2rDQ=="
 }
