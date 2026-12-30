@@ -204,10 +204,10 @@ for(const f of $$('.curve-sample')){
 for(const f of $$('.size-sample')){
  const draw=()=>{
    const [a,b]=$('[data-ratio]',f).value.split(':').map(Number)
-   const lines=Number($('[data-lines]',f).value),scale=Math.min(lines/Math.min(a,b),4096/Math.max(a,b))
+   const lines=Number($('[data-lines]',f).value),scale=Math.min(lines/Math.min(a,b),8192/Math.max(a,b))
    const w=Math.round(a*scale/2)*2,h=Math.round(b*scale/2)*2
    const frame=$('i',f);frame.style.width=w/Math.max(w,h)*100+'%';frame.style.height=h/Math.max(w,h)*100+'%'
-   $('figcaption',f).textContent= w+' × '+h+' pixels'+(Math.min(w,h)<lines?' · The longer edge reached 4096 pixels.':'')
+   $('figcaption',f).textContent= w+' × '+h+' pixels'+(Math.min(w,h)<lines?' · The longer edge reached 8192 pixels.':'')
  }
  f.onchange=draw;draw()
 }

@@ -53,15 +53,20 @@ For example, try **Color grade** at `1` and **Soft glow** at `2`. Brightening th
 
 ## Add motion blur
 
-**Motion blur** softens moving details along their direction of travel. To blur a moving title while keeping the video behind it sharp, drag **Effects → Motion → Motion blur** onto the title. To include movement within the shot, apply it to the camera. Choose **Scene Output** to include the overlays too.
+Drag **Effects → Motion → Motion blur** onto a video to soften movement inside the footage. The clip can stay in one place on the canvas. For an animated title, drop the effect on the text layer.
 
-Select the effect on the timeline and pause on a frame with movement.
+To blur a whole shot, choose where to apply the effect. A camera includes the 3D objects it sees. A nested Scene includes everything visible in that Scene. Titles you add above either layer stay sharp. **Scene Output** includes those titles too.
 
-- **Shutter angle** sets the length of the trail. Start at `180°`. Lower it if the subject loses too much detail.
-- **Samples** controls how many points Rekala Studio blends along the trail. Increase it if the trail looks like a row of separate copies. Higher values take longer to render.
-- **Mix** blends the blurred picture with the original. Lower it to keep edges clearer.
+Pause on a frame with movement, then select **Motion blur** on the timeline.
 
-On an animated title, the blur follows the layer’s movement. On recorded video, Rekala Studio estimates motion by comparing frames. Check the result around fast cuts and lower **Mix** if you see streaks.
+| Control | What it changes |
+|---|---|
+| Blur | Sets the length of the streak. Start at 50%, the equivalent of a 180° shutter. Lower it if you lose detail. |
+| Blend | Mixes the blurred image with the original. At 0% you see the original frame. |
+| Direction | **Both** centers the blur on the subject. **Backward** leaves a trail behind it. **Forward** extends the blur ahead of it. |
+| Quality | Use **Balanced** to start. Try **High** if a long streak breaks into separate copies, or **Fast** for quicker previews. **Custom** lets you enter 2 to 32 samples. |
+
+Play the shot through any cuts or overlaps. Rekala Studio estimates motion inside footage by comparing frames. If two subjects cross and one leaves a streak on the other, lower **Blend** for those frames with keyframes.
 
 [Compare motion blur with the original frame](catalogue.html#fx-motionBlur)
 

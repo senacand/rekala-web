@@ -13,8 +13,9 @@ const save=(name,rows)=>writeFileSync(fileURLToPath(new URL('data/'+name+'.json'
 function params(items,inspector=false){
  return items.map(p=>({
     id:p.id,label:p.label,kind:p.kind,unit:p.unit||undefined,
-    choices:p.options?.length?p.options:undefined,
-    min:p.min,max:p.max,value:inspector?p.initial:p.start
+    choices:p.options?.length?p.options:p.choices?.length?p.choices:undefined,
+    display:p.display,presets:p.presets,help:p.help,
+    min:p.min,max:p.max,value:inspector?p.initial:p.start??p.value
  }))
 }
 const effects=read('fxparams')

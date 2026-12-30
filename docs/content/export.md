@@ -55,7 +55,7 @@ The scene determines the shape of the picture. If you need a different shape, us
 | Square | 1080 × 1080 |
 | Portrait HD | 1080 × 1920 |
 
-To set project defaults, open **File → Project settings**. Click the current size and frame rate, edit the format and choose **Apply format**. Custom width and height must be even numbers from 64 to 4096.
+To set project defaults, open **File → Project settings**, edit the format and choose **Apply format**. Custom width and height must be even numbers from 2 to 8192.
 
 Matching the frame rate of your recording helps keep camera movement smooth. The [available rates](project-options.html#frame-rates) are **12, 15, 23.976, 24, 25, 29.97, 30, 48, 50, 59.94 and 60 fps**. For fast pans or very short flashes, export a few seconds and watch them at the chosen rate.
 

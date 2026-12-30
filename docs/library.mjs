@@ -10,7 +10,14 @@ const preset=p=>{
  if(p.kind==='choice'&&p.choices?.[p.value])return p.choices[p.value]
  return p.value
 }
-const domain=p=>p.choices?.length?p.choices.join(' / '):p.kind==='toggle'?'Off / On':p.min+' to '+p.max
+function effectField(p){
+ if(p.display==='percent'&&p.max>p.min)
+    return {...p,unit:'%',min:0,max:100,value:Number((100*(p.value-p.min)/(p.max-p.min)).toFixed(2))}
+ if(p.presets?.length)
+    return {...p,range:[...p.presets.map(item=>item.label),'Custom ('+p.min+' to '+p.max+')'].join(' / '),value:p.presets.find(item=>item.value===p.value)?.label??p.value}
+ return p
+}
+const domain=p=>p.range|| (p.choices?.length?p.choices.join(' / '):p.kind==='toggle'?'Off / On':p.min+' to '+p.max)
 function table(params,caption='Range',values=true){
  if(!params.length)return ''
  return `<div class="scroll-table"><table><thead><tr><th>Control</th><th>${esc(caption)}</th>${values?'<th>Default</th>':''}</tr></thead>
@@ -51,7 +58,7 @@ export function gallery(which,register){
     return `<details class="entry" id="${file}" data-group-name="${esc(category)}" data-match="${esc(sanitize([name,about,category,controls,id].join(' ')))}">
      <summary><img src="${image}" width="512" height="288" alt="" loading="lazy"><span><strong>${esc(name)}</strong><small>${esc(category)}</small></span>${icon('chevron-down',16)}</summary>
      <div class="open-entry">${media}<div><p>${esc(about)}</p>${effects?
-        `<p class="target">Example layer · <strong>${esc(owner)}</strong></p>${table(params)}`:
+        `<p class="target">Example layer · <strong>${esc(owner)}</strong></p>${table(params.map(effectField))}`:
         `<p class="target">Centered on a cut at 1 second · 1 second transition</p>
         <a href="transitions.html#time-the-change-to-a-beat">Change the timing ${icon('arrow-right',14)}</a>`}</div></div></details>`
  }).join('')

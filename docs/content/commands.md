@@ -22,7 +22,7 @@ Press `key:↑` or `key:↓` to highlight a result and `key:Enter` to open it. I
 | **Export package…** | Collect selected items and their dependencies for another project. |
 | **Import subtitles** | Turn an SRT file into [timed text layers](canvas.html). Open a scene first. |
 | **Add audio** · **Audio transitions** | Place sound at the playhead or choose a [fade or crossfade](sound.html). |
-| **Project settings** | Set the project’s [picture size and frame rate](project-options.html). |
+| **Project settings** | Set the project’s [picture size and frame rate](project-options.html). You can also open these settings from the project name at the top of the window. |
 | **Review Python scripts** | Inspect the project’s Python code and decide whether to allow it for this session. Appears in projects that contain Python. |
 | **Show project folder** | Open the folder in Windows File Explorer. |
 | **Preferences** | Change [settings for this computer](preferences.html), including how you drag numbers and how the editor uses the GPU. |
@@ -95,7 +95,7 @@ With a scene open, choose **2D layer** for titles and graphics or **3D object** 
 | Command | When to use it |
 |---|---|
 | **Last error** | Reopen the most recent error message after dismissing it. |
-| **User guide** | Open the offline help bundled with your copy of the editor. |
+| **Documentation** | Open the [Rekala Studio documentation](https://www.rekala.app/docs/) in your browser. |
 | **Add Daybreak example** | Add the [six-second example](start.html) to an empty project before creating any scenes. |
 | **Find scenes and commands** · **Keyboard shortcuts** | Find a scene or action by name or press `key:F1` to look up a [shortcut](shortcuts.html). |
 | **Connect MCP** · **MCP settings** | Connect an [AI assistant](collaboration.html) or manage the existing connection. |
